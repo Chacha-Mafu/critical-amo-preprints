@@ -1,0 +1,1698 @@
+% Version 2. Standalone source. Run pdfLaTeX until cross-references stabilize.
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[top=25mm,bottom=25mm,left=26mm,right=26mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{RGB}{21,48,65}
+\definecolor{sea}{RGB}{0,94,99}
+\usepackage[bookmarksnumbered=true,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdfauthor={Yiran Lv},pdftitle={Continued fraction statistics and the dimension of the critical almost Mathieu spectrum}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Continued fraction statistics and spectral dimension}
+\fancyhead[R]{\small\color{ink}Yiran Lv}
+\fancyfoot[L]{\footnotesize\color{ink}Research draft 2 \enspace / \enspace 24 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{.16em}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]\raggedbottom
+\setcounter{tocdepth}{1}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\Z}{\mathbb Z}\newcommand{\N}{\mathbb N}\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}\newcommand{\E}{\mathbb E}\newcommand{\T}{\mathbb T}
+\newcommand{\ii}{\mathrm i}\newcommand{\id}{\mathbf 1}\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\diam}{\operatorname{diam}}\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cI}{\mathcal I}\newcommand{\cP}{\mathcal P}\newcommand{\cM}{\mathcal M}
+\newcommand{\cL}{\mathcal L}\newcommand{\cE}{\mathcal E}\newcommand{\cG}{\mathcal G}
+\newcommand{\dH}{\dim_{\mathrm H}}\newcommand{\dP}{\dim_{\mathrm P}}
+\newcommand{\dB}{\overline{\dim}_{\mathrm B}}\newcommand{\db}{\underline{\dim}_{\mathrm B}}
+\newcommand{\eps}{\varepsilon}\newcommand{\dd}{\,d}
+\newcommand{\law}{\mathfrak m}
+\newcommand{\wt}{\widetilde}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\hexref}[1]{\href{https://hexagonmath.org/#1}{Hexagon #1}}
+\numberwithin{equation}{section}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{prop}[lemma]{Proposition}
+\newtheorem{cor}[lemma]{Corollary}
+\begin{document}
+\thispagestyle{plain}
+{\centering\color{ink}
+{\LARGE\bfseries Continued fraction statistics and the dimension\\[3pt] of the critical almost Mathieu spectrum\par}
+\vspace{3mm}{\large Yiran Lv\par}
+\vspace{1.5mm}{\small 24 December 2026 \quad $\cdot$ \quad Draft 2 for independent verification\par}}
+\begin{abstract}
+We study which information about an irrational frequency determines the dimension of the critical almost Mathieu spectrum. Under uniform integrability of the logarithms of the continued fraction digits, we obtain a pressure per digit that is continuous and affine in the limiting digit law. Its unique zero lies strictly between zero and one half. If all finite word frequencies exist, this zero gives the Hausdorff, packing and both box dimensions, even for a nonergodic limiting law. For several empirical limits the least zero gives the Hausdorff dimension and the greatest gives the packing and upper box dimensions. The proof compares increments of a dyadic partition sum in the integrated density of states coordinate. It only requires spectral estimates at selected denominators.
+\end{abstract}
+
+\section{Introduction}\label{intro}
+
+For $\alpha=[0;a_1,a_2,\ldots]\in(0,1)\setminus\mathbb Q$ consider the critical almost Mathieu operator on $\ell^2(\Z)$,
+\[
+ (H_{\alpha,t}v)_j=v_{j-1}+v_{j+1}+2\cos(2\pi(t+j\alpha))v_j,\qquad j\in\Z ,
+\]
+where $t\in\T=\R/\Z$. Its spectrum $\Sigma_\alpha$ is independent of $t$ by translation covariance, density of the irrational rotation and norm continuity. We ask how much of the \emph{order} of the digits $a_i$ the dimension of $\Sigma_\alpha$ retains.
+
+For instance, form two infinite strings by concatenating the blocks in the corresponding row, in order of increasing $k$,
+\begin{equation}\label{example}
+\begin{array}{ll}
+ \alpha:\quad 1^k\,2^k\,(k+2),& k=1,2,\ldots,\\
+ \beta:\quad 2^k\,1^k\,(k+3),& k=1,2,\ldots .
+\end{array}
+\end{equation}
+Here $1^k$ means $k$ consecutive ones and each parenthesis is one digit. Every position differs. No shifts give a common tail, since the gaps between consecutive positions carrying digits greater than two tend to infinity. Nevertheless we will obtain the same dimension for these spectra. What survives in the calculation is the frequency of each fixed word, together with control of the contribution from large digits.
+
+\subsection{Digit distributions and the main results}
+Write $S$ for the left shift on $\Omega=\N^\N$, with $\N=\{1,2,\ldots\}$. For a finite word $w$, let $[w]$ denote the corresponding initial cylinder. For $a=(a_i)_{i\ge1}$ set
+\[
+ \mathcal E_N=\frac1N\sum_{j=0}^{N-1}\delta_{S^j a},\qquad
+ x_i=\log(1+a_i).
+\]
+Thus $\mathcal E_N[w]$ counts occurrences per digit, including overlaps. The tail condition throughout the paper is
+\begin{equation}\label{ui}
+ \lim_{M\to\infty}\limsup_{N\to\infty}
+ \frac1N\sum_{i=1}^N x_i\id_{\{x_i>M\}}=0 .
+\end{equation}
+Let $\mathfrak M$ be the set of shift invariant probabilities $\law$ on $\Omega$ with $\int x_1\,d\law<\infty$. We give it the topology of weak convergence together with convergence of this integral. Denote by $\cM_\alpha$ the set of weak subsequential limits of $\mathcal E_N$.
+
+\begin{thm}\label{main}
+There is a continuous function $D:\mathfrak M\to(0,1/2)$ with the following properties. Suppose that $\alpha$ satisfies \eqref{ui}.
+\begin{itemize}
+\item[(i)] If $\mathcal E_N[w]\to\law[w]$ for each finite word $w$, then
+\[
+ \boxed{\dH\Sigma_\alpha=\db\Sigma_\alpha=\dB\Sigma_\alpha=\dP\Sigma_\alpha=D(\law).}
+\]
+\item[(ii)] In general $\cM_\alpha$ is a nonempty compact subset of $\mathfrak M$ and
+\begin{equation}\label{extrema}
+\begin{aligned}
+ \dH\Sigma_\alpha&=\min_{\law\in\cM_\alpha}D(\law),\\
+ \dP\Sigma_\alpha=\dB\Sigma_\alpha&=\max_{\law\in\cM_\alpha}D(\law).
+\end{aligned}
+\end{equation}
+\item[(iii)] Each dimension in (i) and (ii) is unchanged upon intersecting $\Sigma_\alpha$ with any open interval meeting it, under the respective hypotheses.
+\end{itemize}
+\end{thm}
+We use $\dP$ for packing dimension and $\db,\dB$ for lower and upper box dimension. In (ii) we make no identification of the lower box dimension when the two extrema differ.
+
+Here is the pressure underlying Theorem~\ref{main}. Let $\nu_\alpha$ denote the density of states, defined by
+\[
+ \int f\,d\nu_\alpha=\int_0^1\langle\delta_0,f(H_{\alpha,t})\delta_0\rangle\,dt,
+ \qquad N_\alpha(E)=\nu_\alpha((-\infty,E]).
+\]
+The second measure comes from the full-line Jacobi family
+\begin{equation}\label{jac}
+ (J_xu)_j=b(x+j\alpha)u_{j-1}+b(x+(j+1)\alpha)u_{j+1},
+ \qquad b(v)=2\sin(\pi v).
+\end{equation}
+Since $b(0)=0$, the right half-line $\{0,1,\ldots\}$ reduces $J_0$. Let $\lambda_\alpha$ be the spectral measure of this restriction at $\delta_0$ and set
+\[
+ \mu_\alpha=(N_\alpha)_*\lambda_\alpha .
+\]
+The distribution function $N_\alpha$ makes $\nu_\alpha$ uniform. The distribution of $\lambda_\alpha$ in the same coordinate records the variation in the lengths of spectral pieces of comparable $\nu_\alpha$-mass.
+
+Write $p_n/q_n$ for the convergents, with $q_{-1}=0,q_0=1$, and set $k_n=\lfloor\log_2 q_n\rfloor$. Let $\mathcal D_k$ consist of the $2^k$ dyadic intervals in $[0,1]$, closed on the left, with $1$ added to the last one. For $0<s<1$ define
+\begin{equation}\label{dyad}
+ L_n(s)=\log\sum_{D\in\mathcal D_{k_n}}\mu_\alpha(D)^s,\qquad
+ R_n(s)=L_n(s)-s k_n\log2 .
+\end{equation}
+
+\begin{thm}\label{pressure}
+There is a jointly continuous function $\cP:(0,1)\times\mathfrak M\to\R$ such that
+\begin{itemize}
+\item[(i)] for every $\alpha$ satisfying \eqref{ui},
+\[
+ \mathcal E_{N_j}\longrightarrow\law\quad\Longrightarrow\quad
+ \frac{R_{N_j}(s)}{N_j}\longrightarrow\cP(s,\law)
+\]
+locally uniformly in $s$,
+\item[(ii)] for $\law_0,\law_1\in\mathfrak M$ and $0\le t\le1$,
+\begin{equation}\label{affine}
+ \cP(s,(1-t)\law_0+t\law_1)
+ =(1-t)\cP(s,\law_0)+t\cP(s,\law_1),
+\end{equation}
+\item[(iii)] for each $\law\in\mathfrak M$, $\cP(\cdot,\law)$ is convex and strictly decreasing, with unique zero $D(\law)\in(0,1/2)$.
+\end{itemize}
+\end{thm}
+
+Theorem~\ref{pressure}(i) normalizes $R_n$ in \eqref{dyad} by the number $n$ of digits. Normalizing by $\log q_n$ would divide the limit by the denominator growth rate $\ell(\law)$ in \eqref{lyap}.
+
+\begin{cor}\label{mixcor}
+Let $\law_t=(1-t)\law_0+t\law_1$. If $D(\law_0)=D(\law_1)$, then $D(\law_t)$ is constant. If $D(\law_0)<D(\law_1)$, it is strictly increasing, and for any $d$ strictly between the endpoints,
+\[
+ D(\law_t)=d
+ \quad\Longleftrightarrow\quad
+ t=\frac{-\cP(d,\law_0)}{\cP(d,\law_1)-\cP(d,\law_0)} .
+\]
+\end{cor}
+\begin{proof}
+In the first case evaluate \eqref{affine} at the common zero. In the second case the two terms before weighting have opposite signs at $d$, the first negative. Increasing $t$ through the displayed value changes the sign from negative to positive. Strict decrease in $s$ gives the assertion.
+\end{proof}
+
+In \eqref{example} only $O_w(\sqrt N)$ windows of fixed length $|w|$ meet a junction or an exceptional digit. The exceptional digits contribute $O(\sqrt N\log(2N))$ to $\sum_{i\le N}x_i$. Thus both laws equal $(\delta_{\overline1}+\delta_{\overline2})/2$, where the bar denotes periodic repetition. Their common dimension is the zero of the \emph{sum} of the two periodic pressures. For $0\le t\le1$, give the run of ones in \emph{each} row length $\lfloor(1-t)k\rfloor$ and the run of twos length $k-\lfloor(1-t)k\rfloor$, keeping their respective orders. Both strings then realize $(1-t)\delta_{\overline1}+t\delta_{\overline2}$. The pointwise disagreement in \eqref{example} is special to equal proportions. Indeed, the common majority digit forces agreement on a set of lower density at least $|1-2t|$ when $t\ne1/2$.
+
+\begin{cor}\label{bell}
+Let $\law$ be any ergodic Gauss invariant probability on the irrational frequencies with $\int\log(1+a_1)\,d\law<\infty$. For $\law$-almost every $\alpha$ the four dimensions in Theorem~\ref{main}(i) equal $D(\law)$, identifying the law with its continued fraction coding. In particular, there exists $0<\kappa<1/2$ such that for Lebesgue almost every $\alpha$ and every phase,
+\[
+ \dH\Sigma_\alpha=\dP\Sigma_\alpha=\db\Sigma_\alpha=\dB\Sigma_\alpha=\kappa .
+\]
+\end{cor}
+\begin{proof}
+Apply Birkhoff's theorem simultaneously to the countably many cylinder indicators and to $x_1\id_{\{x_1>M\}}$ for integral $M$. The expectations of the latter tend to zero. For the last assertion take the ergodic Gauss probability $dx/((1+x)\log2)$, equivalent to length and with $\Pr(a_1\ge m)=\log(1+1/m)/\log2$.
+\end{proof}
+The first assertion applies, for example, to independent digits with probabilities proportional to $1/(m\log^3(m+1))$, $m\ge1$. Their logarithmic moment is finite and their tail decays more slowly than every negative power.
+
+\subsection{Related work}
+Last and Shamis \cite{LS} obtained zero Hausdorff dimension on a dense $G_\delta$ set. Avila, Last, Shamis and Zhou \cite{ALSZ} proved finer gauge estimates for well approximated frequencies. Helffer, Liu, Qu and Zhou \cite{HLQZ} found a dense set of positive Hausdorff dimension in frequency space on which the spectral dimension is positive. Becker, Jitomirskaya and Krasovsky \cite{BJK} proved the upper bound $1/2$ for every irrational frequency. Qu and Wang \cite{QW} obtained a positive uniform lower bound on a set of full Lebesgue measure.
+
+The almost sure constancy question is attributed to Bellissard in \cite{HLQZ,QW}. Damanik and Gorodetski \cite[Question 6.8]{DG} asked about invariance under deleting the first digit. Zhan \cite{Zhan} compares spectra at selected returns to the Gauss map. Liu, Lv, Qu and Wang \cite{LLQW} compare labelled gap heights and obtain tail invariance of Hausdorff dimension for every irrational frequency. Our assumption \eqref{ui} restricts the frequencies, while the comparison in Theorem~\ref{main} permits changes at every digit. An earlier draft \cite{Lv} treats the Lebesgue case by comparing adjacent tails. We use its single-frequency argument and give the needed estimates below.
+
+A closely related preprint of Y.~Wang \cite[Theorems 1.1 and 1.2]{Wang} uses finite endpoint weights. For ergodic Gauss laws with a power bound on the digit tail it gives an almost sure pressure formula, including a quasi-Assouad conclusion and a quantitative estimate on the mean pressure. It also gives strict inequality in the Lebesgue case. Proposition~\ref{finite} below relates the two partition sums at selected denominators. We seek a deterministic statement for individual strings, including strings generic for a nonergodic law and strings with several empirical limits. We do not obtain a rate of convergence.
+
+W.~Y.~Liu and P.~Y.~Wang \cite[(1.4), Theorem 1.2]{LW} define a geometric pressure using intervals cut out by labelled gaps for Lebesgue almost every frequency. Their R\'enyi dimension formula \cite[Corollary 14.1]{LW} concerns the density of states $\nu_\alpha$. Formula~\eqref{renyi} below concerns the endpoint measure in the coordinate $N_\alpha$.
+
+\subsection{How the pressure is determined}
+On a suitable partition at $q_a$ the two measures give
+\[
+ \nu_\alpha(I)\asymp q_a^{-1},\qquad
+ \lambda_\alpha(I)\asymp q_a\diam I .
+\]
+Thus $R_a(s)$ is the logarithm of a sum of powers of diameters up to bounded error. This explains the subtraction in \eqref{dyad}. Its advantage appears between suitable levels, where dyadic refinement still bounds increments without any geometric assumption.
+
+The key question is whether $L_b-L_a$ can be read from the digits near $[a,b]$. In Section~\ref{cuts} we replace the increment by a density of states average of relative radii. There are two distinct issues. For a fixed length the average is determined asymptotically by the surrounding digits. For large lengths its error depends on the spread of conditional sums over the starting pieces. We control the \emph{sum} of these spreads over disjoint segments. Section~\ref{slide} then uses uniformly sampled positions to obtain \eqref{affine}. Sections~\ref{half} and \ref{dims} locate the zero and prove the dimension formula. Section~\ref{stat} and the appendices prove the comparison estimates.
+
+\section{From dyadic masses to spectral pieces}\label{cuts}
+We suppress $\alpha$ when it is fixed. Throughout $C,c>0$ may change between occurrences. Constants for a fixed threshold $B$ can depend on $B$ and $s$. We use $\asymp$ for two inequalities up to positive constants. A ball is closed unless stated otherwise.
+
+\subsection{Which denominators are needed?}
+For $b\ge a$, a box at level $k_a$ splits into $2^{k_b-k_a}$ boxes. Concavity and subadditivity of $t^s$ give
+\begin{equation}\label{cheap}
+\begin{aligned}
+ 0&\le L_b-L_a\le(1-s)(k_b-k_a)\log2,\\
+ |R_b-R_a|&\le(k_b-k_a)\log2
+ \le\log(q_b/q_a)+\log2\le\sum_{i=a+1}^b x_i+\log2 .
+\end{aligned}
+\end{equation}
+Here $q_i=a_iq_{i-1}+q_{i-2}$. Both bounds hold at \emph{all} positions.
+
+Besides prefixes of a fixed frequency satisfying \eqref{ui}, we allow a sequence of words of lengths $N\to\infty$, each continued by ones. In this second case \eqref{ui} is imposed on the rows, taking the limsup along their lengths. In both cases, for any subset $A$ of the first $N$ positions,
+\begin{equation}\label{abscont}
+ \frac1N\sum_{i\in A} x_i\le M |A|/N+N^{-1}\sum_{i\le N}x_i\id_{\{x_i>M\}},
+ \qquad A\subset[1,N],
+\end{equation}
+so $o(N)$ positions contribute $o(N)$, and $\sum_{i\le N}x_i=O(N)$.
+
+Extend the digits to the left by ones. At a cut after digit $n$ impose
+\begin{equation}\label{marker}
+ \sum_{i=n-m+1}^{n}x_i\le Bm,\qquad
+ \sum_{i=n+1}^{n+m}x_i\le Bm ,
+\end{equation}
+for every $m\ge1$. A \emph{primary cut} satisfies \eqref{marker} for a fixed sufficiently large $B$. An \emph{auxiliary cut} satisfies the same bounds with $B'=1000B$. When using a cut as a spectral level we require $n\ge n_*(B)$, increasing this fixed lower bound as needed. Include the omitted initial positions among the bad positions in
+\[
+ e_B=\limsup_N\frac1N\sum_{\substack{0\le n<N\\ n\text{ not primary}}} x_{n+1}.
+\]
+
+\begin{lemma}\label{cutlemma}
+For either type of sequence the following assertions hold.
+\begin{itemize}
+\item[(i)] $e_B\to0$ as $B\to\infty$.
+\item[(ii)] Among the $m$ cuts on either side of a primary cut at least $m/2$ satisfy the auxiliary bounds, counting on the extended string. In particular, given $T>1$, there is an auxiliary level $l>n$ with
+\begin{equation}\label{future}
+  T\le q_l/q_n\le C_{B,T}.
+\end{equation}
+\end{itemize}
+\end{lemma}
+\begin{proof}
+For a cut in $[0,N]$, any one-sided window longer than $N$ has bounded average by the prefix bound and the extension by ones. For shorter windows the sum of $x_i$ in the enlarged range $[1-N,2N]$ is $O(N)$. Choose one violating window per bad cut and greedily retain disjoint windows in decreasing order of length. Their triples cover the others, with an extra endpoint allowed for each window. Their total length is $O(N/B)$. Hence at most $O(N/B)+O_B(1)$ cuts are bad. In \eqref{abscont} let $N$, then $B$, then $M$ tend to infinity.
+
+At offset at most $m$ from a primary cut, a window of length $h\ge m$ has sum at most $B(h+2m)$. The shorter windows lie within $2m$ of the cut. The same disjoint selection bounds the number violating the auxiliary condition by $40Bm/B'$. This proves (ii), since $q_{n+h}/q_n\ge2^{(h-1)/2}$ and \eqref{marker} gives $q_{n+h}/q_n\le e^{Bh}$. Indeed one can take an auxiliary offset between $h$ and $3h$ for any sufficiently large $h$.
+\end{proof}
+
+\subsection{A scale at a spectral point}
+Write $J_d(0)$ for the principal block of \eqref{jac} on $0,\ldots,d-1$, and
+\[
+ \chi_d(z)=\det(z-J_d(0)),\qquad P_n=\chi_{q_n}.
+\]
+Appendix~\ref{op} gives a bound $\|P_n\|_{\Sigma}<M/2$ at all auxiliary levels, with $M>1$ fixed once $B$ is fixed. For $z\in\Sigma$ define $d_n(z)$ by
+\[
+ |P_n(z+\ii d_n(z))|=2M,\qquad d_n(z)>0 .
+\]
+The roots are real, so the modulus increases strictly with the positive height. This radius allows the geometry to vary with the energy. The following proposition is proved in Appendix~\ref{geom}.
+
+\begin{prop}\label{geometry}
+At every primary level $a$ there is a finite partition $\cI_a$ of $\Sigma$ into compact sets with disjoint convex hulls, determined by $\alpha,a,B$. The measures $\nu,\lambda$ are nonatomic probabilities supported on $\Sigma$. For $z\in I\in\cI_a$,
+\begin{equation}\label{geo}
+ \nu(I)\asymp q_a^{-1},\qquad
+ \diam I\asymp d_a(z)\asymp\lambda(I)/q_a .
+\end{equation}
+There exist $J=J(B)$ and $\rho=\rho(B)<1$ such that for primary levels $b\ge a+J$ the partition $\cI_b$ refines $\cI_a$ and
+\[
+ \lambda(I_b(z))\le\rho\lambda(I_a(z)),\qquad z\in\Sigma,
+\]
+where $I_j(z)$ denotes the member of $\cI_j$ containing $z$.
+\end{prop}
+
+Since $(N_\alpha)_*\nu$ is uniform, the images of the atoms of $\cI_a$ are intervals of length $\asymp1/q_a$. They can share endpoints, which are null for both image measures since a fiber in the support of $\nu$ has at most two points. Each such interval meets boundedly many dyadic boxes at level $k_a$, and conversely. Refining both partitions by their intersections and using
+\[
+ (\textstyle\sum_{i=1}^m t_i)^s\le \sum_{i=1}^m t_i^s
+ \le m^{1-s}(\textstyle\sum_{i=1}^m t_i)^s,\qquad t_i\ge0,
+\]
+we obtain
+\begin{equation}\label{convert}
+\begin{aligned}
+ L_a&=\log\sum_{I\in\cI_a}\lambda(I)^s+O_B(1),\\
+ R_a&=\log\sum_{I\in\cI_a}(\diam I)^s+O_B(1).
+\end{aligned}
+\end{equation}
+The constants here are uniform over $0<s<1$.
+
+\subsection{The error in replacing a weighted mean}
+Fix $0<s<1$. For primary levels $a,b$ with $b-a\ge J$, write
+\begin{equation}\label{condmass}
+ T_{a,b}(I)=\sum_{\substack{D\in\cI_b\\D\subset I}}
+  \left(\frac{\lambda(D)}{\lambda(I)}\right)^s,\qquad
+ G_{a,b}=\max_{I\in\cI_a}\log T_{a,b}(I)-\min_{I\in\cI_a}\log T_{a,b}(I).
+\end{equation}
+Set $A=\log(q_b/q_a)$ and
+\begin{equation}\label{local}
+ p_{a,b}(s)=(1+s)A+\log\int_{\Sigma_\alpha}(d_b/d_a)^s\dd\nu_\alpha .
+\end{equation}
+The expression in \eqref{local} involves just two radii at a single random energy. To see why it occurs, consider two ways of averaging \eqref{condmass}. By \eqref{convert},
+\[
+ \frac{\sum_I\lambda(I)^s T_{a,b}(I)}{\sum_I\lambda(I)^s}
+ =\exp(L_b-L_a+O_B(1)).
+\]
+On each $D\subset I$, \eqref{geo} gives $\nu(I)/\nu(D)\asymp q_b/q_a$ and
+$\lambda(D)/\lambda(I)\asymp q_b d_b(z)/(q_a d_a(z))$ for $z\in D$. Consequently,
+\[
+ \sum_I\nu(I)T_{a,b}(I)
+ =\sum_{I,D\subset I}\int_D\frac{\nu(I)}{\nu(D)}
+       \left(\frac{\lambda(D)}{\lambda(I)}\right)^s\,d\nu
+ \asymp \frac{q_b}{q_a}\int\left(\frac{q_bd_b}{q_ad_a}\right)^s\,d\nu
+ =e^{p_{a,b}(s)} .
+\]
+The logarithms of the two means lie in the same interval of width $G_{a,b}$. Thus
+\begin{equation}\label{bridge}
+ \boxed{\big|L_b-L_a-p_{a,b}(s)\big|\le G_{a,b}+C_B .}
+\end{equation}
+
+We state the two estimates on the right and left of \eqref{bridge} separately. The first permits a different pair of frequencies for every window.
+
+\begin{lemma}\label{locality}
+Fix an integer $h\ge J$. Let $a,a+h$ and $\wt a,\wt a+h$ be primary cuts for two sequences of frequencies, with $a,\wt a\to\infty$. Suppose that for some $r\to\infty$ the digits at offsets $-r,\ldots,r$ from the two initial cuts coincide. Then
+\[
+ p_{a,a+h}(s)-\wt p_{\wt a,\wt a+h}(s)\longrightarrow0.
+\]
+\end{lemma}
+The proof in Appendix~\ref{locproof} recovers the distribution of $d_{a+h}/d_a$ from joint moments. The denominators themselves need not coincide.
+
+\begin{prop}\label{many}
+In either setting of Section~\ref{cuts}, let $\mathcal S_N$ be any collection of $o(N)$ segments in $[1,N]$ with pairwise disjoint interiors. Suppose all endpoints are primary cuts and distinct endpoints have mutual distance at least $J$. Then
+\begin{equation}\label{manyineq}
+ \limsup_N\frac1N\sum_{[a,b]}G_{a,b}\le(1-s)e_B .
+\end{equation}
+where the sum runs over $\mathcal S_N$.
+\end{prop}
+Section~\ref{stat} proves this proposition. Its coefficient of $e_B$ is independent of $B$. This matters since the constants in \eqref{geo} need not have any useful bound as $B\to\infty$.
+
+\section{A pressure on the space of digit laws}\label{slide}
+
+\subsection{Sampling intervals of fixed length}
+We first compare normalized logarithms without assuming that the selected cuts themselves have limiting frequencies.
+
+\begin{prop}\label{same}
+Consider samples of lengths $N,N'\to\infty$, each taken from one of the two settings of Section~\ref{cuts}. If the two empirical distributions converge weakly to the same probability, then
+\[
+ \frac{L_N(s)}N-\frac{\wt L_{N'}(s)}{N'}\longrightarrow0 .
+\]
+The same conclusion holds for a fixed finite mixture on the second side, provided that each component satisfies the tail condition of Section~\ref{cuts}, all sample lengths tend to infinity, and the weighted empirical distribution converges to the same limit as on the first side. Use the same weights on the normalized logarithms.
+\end{prop}
+
+\begin{proof}
+Fix $B$ large enough for all samples. For a fixed integer $r>4J$, choose $i$ uniformly in $0,\ldots,N-r$. Put
+\[
+ Y_i=\frac{L_{i+r}-L_i}r,\qquad
+ \E Y_i=\frac{L_N}N+o_{N\to\infty}(1).
+\]
+Indeed the sum of the numerators is
+$\sum_{j=N-r+1}^N L_j-\sum_{j=0}^{r-1} L_j=rL_N+o(N)$
+by \eqref{cheap} and \eqref{abscont}. On the second side first sample a component with its given probability and then a position uniformly within it.
+
+\head{Matching digits}
+For any fixed extension to the left and right, the distributions of the extended words converge in total variation to the same law. Shifting the starting index changes fixed cylinder counts by a bounded number, and pointwise convergence to a probability on a countable set implies convergence in total variation. Choose the extension length tending to infinity sufficiently slowly, and smaller than a quantity of order $o(1)$ times the shortest sample length. Couple the positions by matching the common mass of each word and using the conditional distributions of the positions given that word. Declare boundary windows failures as well. The probability of failure tends to zero. For a failure event $F$, \eqref{cheap} gives
+\[
+ \E(Y_i\id_F)\le
+ \left(M+\frac{\log 2}{r}\right)\Pr(F)
+ +\frac{1}{N-r+1}\sum_{j\le N}x_j\id_{\{x_j>M\}},
+\]
+since each digit belongs to at most $r$ windows. For fixed $r$, letting $N\to\infty$ and then $M\to\infty$ gives $\E(Y_i\id_F)=o(1)$ by \eqref{ui}. The same bound applies in each component of positive weight on the second side.
+
+\head{Keeping common endpoints}
+In a matched pair keep offsets $J\le u\le r-J$ which are primary cuts on both sides. Use the segment from the first to the last retained cut if its length is at least $J$, and the empty segment otherwise. On nonempty segments the difference of the two $p$'s tends uniformly to zero. Indeed, a violating sequence would admit a subsequence with the same two offsets, contrary to Lemma~\ref{locality}.
+
+Except for at most $3J+3$ positions per window, every discarded position follows a bad cut on at least one side. The digits being equal, charge its cost to that side. Each position belongs to at most $r$ windows, so the expected cost divided by $r$ is bounded by the sum of the bad-cut costs per digit, up to the factor $N/(N-r+1)$ on the first side and the corresponding factors on the second. The remaining positions on the first side cost at most
+\[
+ (3J+3)M/r+\frac{1}{N-r+1}\sum_{j\le N}x_j\id_{\{x_j>M\}},
+\]
+and likewise on the second. This follows by using $M$ on the truncated part and counting each large digit in at most $r$ windows. By \eqref{cheap} the two rounding errors cost $O(1/r)$.
+
+\head{Adding the errors from all windows}
+For each $i$ maximize $G_{a,b}$ over all eligible pairs of primary cuts of the first sample in $[i+J,i+r-J]$. Denote the result by $G_i^*$, taking it to be zero if there is no pair. Thus the bound is independent of the choice of partner. We have
+\begin{equation}\label{avg}
+ \limsup_{r\to\infty}\limsup_{N\to\infty}
+ \frac{1}{r(N-r+1)}\sum_{i=0}^{N-r} G_i^*
+ \le(1-s)e_B .
+\end{equation}
+Indeed, otherwise take a violating diagonal sequence with $r\to\infty$ and $N/r\to\infty$. Some residue class of $i$ modulo $r$ contributes at least $1/r$ of the sum. The maximizing segments in this class have disjoint interiors, and distinct segments are separated by at least $2J$. Their number is bounded by $1+N/r=o(N)$, contradicting Proposition~\ref{many}. The same argument applies separately to each sample on the second side.
+
+The bounded errors in \eqref{bridge} cost $O_B(1/r)$. With $B$ fixed, let the sample lengths tend to infinity, then $r$, then the truncation level $M$ in the estimate for discarded positions. By \eqref{avg} and \eqref{ui}, the remaining error is at most an absolute constant times the sum of the bad-cut costs $e_B$ of the samples. Lemma~\ref{cutlemma} gives the assertion as $B\to\infty$.
+\end{proof}
+
+\subsection{Empirical limits and growth of denominators}
+For a fixed string satisfying \eqref{ui}, the one-coordinate marginals of $\mathcal E_N$ at each fixed position are tight, since a fixed shift changes only a vanishing fraction of the counts. Choosing a finite set in each coordinate with summable error of arbitrarily small sum proves tightness of $\mathcal E_N$. Telescoping against bounded continuous functions proves shift invariance of every limit. Truncation in \eqref{ui} gives convergence of the first logarithmic moment along every weakly converging subsequence. Therefore the cluster set is compact also in the stated moment topology. The same reasoning applies to the extended finite words.
+
+Let $\widehat\law$ be the two-sided stationary extension of $\law$. Put
+\[
+ \ell(\law)=\int\log(a_1+[0;a_0,a_{-1},\ldots])\dd\widehat\law ,
+\]
+where coordinate $1$ is preceded by $0,-1,\ldots$. Along any such subsequence with limit $\law$,
+\begin{equation}\label{lyap}
+ \frac{\log q_N}{N}\longrightarrow\ell(\law)\ge\tfrac12\log2.
+\end{equation}
+Indeed, with the empty fraction interpreted as zero,
+\begin{equation}\label{boundedpart}
+ \log(q_{i+1}/q_i)-x_{i+1}
+ =\log\frac{a_{i+1}+[0;a_i,\ldots,a_1]}{1+a_{i+1}}\in[-\log2,0].
+\end{equation}
+Truncation to the last $m$ past digits costs $O(2^{-m})$ by the Fibonacci bound on continuants. The first $m$ terms of this bounded difference cost $O(m/N)$ after normalization. Hence its mean tends to $\ell(\law)-\int x_1\,d\law$. This proves \eqref{lyap}, including the lower bound by Fibonacci growth. The same approximation proves that $\ell$ is continuous and affine on $\mathfrak M$.
+
+In particular, if $\mathcal E_N$ converges weakly to a given $\law\in\mathfrak M$, then
+\[
+ \eqref{ui}\quad\Longleftrightarrow\quad
+ \lim_{N\to\infty}\frac{\log q_N}{N}=\ell(\law).
+\]
+In fact the mean of \eqref{boundedpart} converges without the tail condition. The remaining assertion is the equivalence of convergence of expectations and uniform integrability for nonnegative variables converging in distribution to an integrable limit. It follows by truncating at continuity points and using $x\id_{\{x>2M\}}\le2(x-M)_+$.
+
+\subsection{Realizing a law and comparing its realizations}
+Every $\law\in\mathfrak M$ is realized by a sequence of finite words continued by ones, with \eqref{ui} along the rows. Replace each digit by its minimum with $K$. Approximate the resulting distribution of length-$L$ words by rational proportions, with total variation error $o(1)/(1+\log(1+K))$. Concatenate copies in those proportions. The frequency of any fixed word of length $m$ differs from its target in the truncated law by at most the approximation error plus $O(m/L)$, by stationarity at the internal positions. The one-coordinate log mean differs from the truncated mean by $o(1)$. Taking $K,L\to\infty$ gives weak convergence and convergence of this moment, hence the required tail bound.
+
+Use any such realization to define
+\[
+ \cP(s,\law)=\lim_{N\to\infty} L_N(s)/N-s\ell(\law).
+\]
+For fixed $s$ the normalized sums are bounded by \eqref{cheap}. Applying Proposition~\ref{same} to two subsequences proves existence and independence of the realization. Comparison with an empirical subsequence of a fixed frequency gives Theorem~\ref{pressure}(i) pointwise by \eqref{lyap}. The mixture assertion of Proposition~\ref{same}, together with affinity of $\ell$, gives \eqref{affine}.
+
+For $\law_j\to\law$ in the moment topology choose one realization word for each $\law_j$ sufficiently long that its first $j$ cylinder probabilities in a fixed enumeration, log moment and normalized pressure are within $1/j$ of their targets. The resulting rows converge in distribution and moment to $\law$. Proposition~\ref{same} yields continuity at every fixed $s$.
+
+Finally $L_N$ is convex and nonincreasing, and $0\le L_N(s)\le(1-s)k_N\log2$. The normalized functions are equi-Lipschitz on compact subintervals of $(0,1)$ by convexity and the bound on $k_N/N$. The same bound holds locally in the limiting law by continuity of $\ell$. This proves local uniform convergence and joint continuity. For $0<s<t<1$,
+\begin{equation}\label{slope}
+ \cP(t,\law)\le\cP(s,\law)-(t-s)\ell(\law).
+\end{equation}
+It remains to prove the two strict signs.
+
+\section{The strict inequality at one half}\label{half}
+Fix a realization of $\law$ as in Section~\ref{slide}. By Lemma~\ref{cutlemma} we can choose $B$ so that at least half the positions are primary for all large $N$ (use $x_i\ge\log2$). A maximal $J$-separated chain then contains at least $c_B N$ cuts. At its last level $b$, Proposition~\ref{geometry} gives $\max_{I\in\cI_b}\lambda(I)\le\rho^{c_B N-1}$. Hence
+\[
+ \sum_I\lambda(I)^s\ge(\max_I\lambda(I))^{s-1}\sum_I\lambda(I)
+ \ge \rho^{-(1-s)(c_B N-1)} .
+\]
+By \eqref{convert} and $L_N\ge L_b$,
+\[
+ L_N(s)\ge(1-s)(c_B N-1)\log(1/\rho)-O_B(1).
+\]
+By \eqref{lyap},
+\[
+ \cP(s,\law)\ge (1-s)c_B\log(1/\rho)-s\ell(\law).
+\]
+The chain and $\rho$ are independent of $s$, so this is positive for all sufficiently small $s>0$.
+
+At $s=1/2$, \eqref{geo} and \eqref{convert} give
+\begin{equation}\label{affinity}
+ e^{R_b(1/2)}\asymp\sum_{I\in\cI_b}\sqrt{\nu(I)\lambda(I)} .
+\end{equation}
+Cauchy--Schwarz bounds the sum by one. We need exponential decay. A polynomial of twice the denominator degree separates the two measures even after weighting by earlier factors.
+
+\begin{lemma}\label{test}
+For every primary level $n$ put $X_n=\chi_{2q_n}$. There exist $C,c,\eta_1>0$ depending only on $B$ such that
+\begin{equation}\label{double}
+ \|X_n\|_\Sigma\le C,\qquad
+ \int fX_n\dd\nu\ge c\int f\dd\nu,\qquad
+ \int fX_n\dd\lambda=0
+\end{equation}
+for each polynomial $f$ of degree at most $\eta_1q_n$ which is nonnegative on $\Sigma$.
+\end{lemma}
+The proof is in Appendix~\ref{doubleproof}. Take $\eta_1\le1$. Choose $m+1$ primary levels
+\[
+ n_1<\cdots<n_m<b\le N
+\]
+with successive denominator ratios greater than $2+2/\eta_1$. A fixed spacing in the original indices suffices, so $m\ge c'_B N$ for large $N$. We use $b$ only for the final partition. For $0<t<1/(2C)$ set
+\[
+ F=\prod_{j=1}^m(1-tX_{n_j}),\qquad K=\prod_{j=1}^m(1+tX_{n_j}).
+\]
+The product preceding the $j$th factor has degree at most $2\sum_{i<j}q_{n_i}\le\eta_1 q_{n_j}$. For instance, if $F_{j-1}$ is the first partial product then
+\[
+ \int F_j\,d\nu=\int F_{j-1}\,d\nu-t\int F_{j-1}X_{n_j}\,d\nu
+ \le(1-ct)\int F_{j-1}\,d\nu .
+\]
+The corresponding $\lambda$ integral of each partial product of $K$ is one. Since $1-v\ge e^{-2v}$ for $0\le v\le1/4$,
+\[
+ \int F\dd\nu\le(1-ct)^m,\qquad
+ \int K\dd\lambda=1,\qquad
+ FK\ge e^{-2C^2t^2m}\quad\text{on $\Sigma$}.
+\]
+For $x\in I\in\cI_b$, the polynomial bound in \eqref{potential} and the disk estimate \eqref{disk} of Appendix~\ref{geom} bound $X_{n_j}$ on every fixed multiple of the disk of radius $d_{n_j}(x)$. By the radius ratio \eqref{rat},
+\[
+ \diam I\le C_B(q_{n_j}/q_b)d_{n_j}(x),\qquad
+ \osc_I X_{n_j}\le C_B q_{n_j}/q_b .
+\]
+The latter follows from Cauchy's estimate on a larger disk. Thus $\osc_I\log F\le C_B\sum_j q_{n_j}/q_b\le C'_B$. For $x,y\in I$ we have $F(x)K(y)\ge c_B e^{-2C^2t^2m}$. Integration against $d\nu(x)d\lambda(y)$ on $I^2$ followed by Cauchy--Schwarz gives
+\[
+\begin{aligned}
+ \sum_{I\in\cI_b}\sqrt{\nu(I)\lambda(I)}
+ &\le C_B e^{C^2t^2m}\sum_I
+ \left(\int_I F\,d\nu\int_I K\,d\lambda\right)^{1/2}\\
+ &\le C_B\exp((C^2t^2-ct/2)m).
+\end{aligned}
+\]
+Fix $0<t<\min\{1/(2C),c/(2C^2)\}$. Then $C^2t^2-ct/2<0$. By \eqref{cheap}, $R_N(1/2)\le R_b(1/2)$. Hence \eqref{affinity} proves $\cP(1/2,\law)<0$. The two strict signs, \eqref{slope} and joint continuity give a unique zero $D(\law)\in(0,1/2)$ depending continuously on $\law$. This proves Theorem~\ref{pressure} with $D$ defined by the zero.
+
+\section{From pressure to dimension}\label{dims}
+Fix a single frequency satisfying \eqref{ui}. For $a<b$ primary cuts separated by at least $J$, write
+\[
+ U_{a,b}=\max_{I\in\cI_a}\log T_{a,b}(I),\qquad
+ V_{a,b}=\min_{I\in\cI_a}\log T_{a,b}(I).
+\]
+Thus $G=U-V$. At a repeated endpoint all three logarithmic quantities are zero. Theorem~\ref{pressure} gives
+\begin{equation}\label{roots}
+\begin{aligned}
+ \liminf_N R_N(s)/N&=\min_{\law\in\cM_\alpha}\cP(s,\law),\\
+ \limsup_N R_N(s)/N&=\max_{\law\in\cM_\alpha}\cP(s,\law).
+\end{aligned}
+\end{equation}
+We will use a strict sign of one line at a time. Each time $B$ may be chosen sufficiently large depending on the margin in that sign.
+
+\subsection{The cost of skipping levels}
+Take the greedy chain $n_1<n_2<\cdots$ of primary levels spaced by at least $J$, starting as early as possible. Set $n_0=0$, $\cI_0=\{\Sigma\}$, and let $b(N)$ be the last chain level at most $N$. Write $Z_n=\sum_{I\in\cI_n}\lambda(I)^s$ on this chain. By maximality and \eqref{abscont},
+\begin{align}
+ \log(q_N/q_{b(N)})&\le(e_B+o(1))N,&
+ \log(q_{n_j}/q_{n_{j-1}})&\le(e_B+o(1))n_j . \label{loss}
+\end{align}
+Indeed all positions after the first $J$ in each skipped interval follow bad cuts, and any fixed number of digits costs $o(N)$ in a prefix of length $N$. The Fibonacci bound gives $b(N)\ge N/2$ and $n_j\le2n_{j-1}$ eventually for $B$ large. By \eqref{cheap} and \eqref{convert},
+\[
+ \log Z_{b(N)}-s\log q_{b(N)}=R_N(s)+O_B(1)+E_N,\qquad
+ |E_N|\le(e_B+o(1))N .
+\]
+At chain levels the sum of the $s$-powers of diameters is comparable to $Z_n q_n^{-s}$. The largest diameter is $O_B(1/q_n)$. Every parent at $n_{j-1}$ has at most $C_B q_{n_j}/q_{n_{j-1}}$ children by its $\nu$-mass.
+
+\subsection{Upper bounds}
+If the lower limit in \eqref{roots} is negative, choose $e_B$ less than a tenth of its absolute value. Along a subsequence of $b(N)$ the diameter sum tends to zero exponentially. Hence $\dH\Sigma\le s$.
+
+If the upper limit is less than $-3c<0$, all sufficiently late chain levels $n$ have diameter sum at most $e^{-2cn}$. Choose $B$ large enough that \eqref{loss} gives $\log(q_{n_j}/q_{n_{j-1}})\le c n_{j-1}$ eventually. On every branch stop at the first diameter at most $r$. At level $n_{j-1}$ there are at most $C_B r^{-s} e^{-2c n_{j-1}}$ parents of diameter greater than $r$. The bound on children gives
+\[
+ N_r(\Sigma)\le C_B r^{-s}\sum_{j\ge1}e^{-2c n_{j-1}}q_{n_j}/q_{n_{j-1}}
+ \le C'_B r^{-s},
+\]
+where $N_r$ is the covering number by sets of diameter at most $r$. Thus $\dB\Sigma\le s$.
+
+\subsection{One measure for all scales}
+Suppose the lower limit exceeds $4c>0$. Choose $e_B<c/10$ and $b(N)\ge N/2$ eventually. Use the distinct levels among $b(2^k)$, together with the root, to assign masses. For two consecutive assignment levels $u,v$ put
+\[
+ \frac{\sigma(D)}{\sigma(I)}
+ =\frac{(\lambda(D)/\lambda(I))^s}{T_{u,v}(I)},\qquad
+ I\in\cI_u,\quad D\in\cI_v,\ D\subset I
+\]
+with $\sigma(\Sigma)=1$. Here $T_{0,v}(\Sigma)=Z_v$ and $G_{0,v}=0$. Nested finite compact partitions of vanishing mesh give a probability on $\Sigma$.
+
+The required estimate includes intermediate chain levels. If $u<n<v$ and $J'\in\cI_n$ lies in $I$, summing over $D\subset J'$ gives
+\[
+ \frac{\sigma(J')}{\sigma(I)}
+ =\left(\frac{\lambda(J')}{\lambda(I)}\right)^s\frac{T_{n,v}(J')}{T_{u,v}(I)}
+ \le\left(\frac{\lambda(J')}{\lambda(I)}\right)^s
+       e^{-U_{u,n}+G_{u,n}+G_{n,v}} .
+\]
+Indeed $V_{u,v}\ge V_{u,n}+V_{n,v}$ by conditioning on level $n$. A complete assignment step only costs $G_{u,v}$. More explicitly,
+\[
+ T_{u,v}(I)=\sum_{J'\subset I}
+   (\lambda(J')/\lambda(I))^s T_{n,v}(J'),\qquad
+ U_{u,v}\le U_{u,n}+U_{n,v}.
+\]
+Thus the sum of the $U$'s between the root and $n$ is at least $U_{0,n}=\log Z_n$. All loss segments have disjoint interiors, there are $O(\log n)$ of them and the furthest endpoint is at most $4n$ for large $n$. Omitting the initial segment with $G_{0,v}=0$ and applying Proposition~\ref{many} with prefix length $4n$ gives, uniformly in $J'$,
+\[
+ \log\sigma(J')\le s\log\lambda(J')-\log Z_n+(4e_B+o(1))n .
+\]
+By \eqref{geo} and $\log Z_n-s\log q_n\ge3cn$ eventually,
+$\sigma(J')\le C_B(\diam J')^s e^{-2cn}$. An interval of length $2r$ meets at most four disjoint parent hulls of length greater than $r$ at each level. Stopping at the first diameter at most $r$ as above,
+\[
+ \sigma(B(x,r))\le C_Br^s\sum_{j\ge1} e^{-2cn_j}\,q_{n_j}/q_{n_{j-1}}\le C'_B r^s .
+\]
+The mass distribution principle gives $\dH\Sigma\ge s$. Every nonempty relatively open subset contains a whole atom of positive $\sigma$-mass, so the lower bound holds there as well.
+
+\subsection{The packing lower bound}
+If the upper limit exceeds $4c>0$, take $e_B<c/10$. Along a sequence $n=b(N)$ we have $\log Z_n-s\log q_n\ge3cn$. For any fixed chain level $u$ and $I\in\cI_u$,
+\[
+ \log T_{u,n}(I)\ge\log Z_n-\log Z_u-G_{u,n}.
+\]
+By Proposition~\ref{many} the last term is at most $((1-s)e_B+o(1))n$. Hence
+\[
+ \sum_{D\in\cI_n,\,D\subset I}(\diam D)^s
+ \asymp_B q_n^{-s}\lambda(I)^s T_{u,n}(I)\longrightarrow\infty.
+\]
+If $\dB I<t<s$, the left endpoints of the hulls with diameters in $(2^{-j-1},2^{-j}]$ are $2^{-j-1}$-separated in $I$. There are at most $C_I2^{tj}$ such endpoints. Summing $C_I2^{(t-s)j}$ contradicts divergence.
+
+In the countable-cover characterization of packing dimension \cite{Mattila}, one may take relative closures since closure preserves upper box dimension. A nonempty relatively open subset of the compact spectrum is a Baire space. Some relative closure therefore contains a whole atom and has upper box dimension at least $s$. This proves the packing lower bound on every such subset. Letting $s$ tend to the two extremal zeros in \eqref{roots} gives \eqref{extrema}. For one limiting law use $\dH\le\db\le\dB$. This proves Theorem~\ref{main}.
+
+\subsection{Consequences for a specified string}\label{conseq}
+For $\alpha_N=[0;\overline{a_1\cdots a_N}]$, the uniform probability on its periodic orbit differs from $\mathcal E_N$ by at most $|w|/N$ on each cylinder $[w]$ and has the same one-digit log moment. Thus under \eqref{ui}, continuity of $D$ gives
+\begin{equation}\label{period}
+\begin{aligned}
+ \dH\Sigma_\alpha&=\liminf_N\dH\Sigma_{\alpha_N},\\
+ \dP\Sigma_\alpha=\dB\Sigma_\alpha&=\limsup_N\dH\Sigma_{\alpha_N}.
+\end{aligned}
+\end{equation}
+These approximants are quadratic irrationals.
+
+\head{Matching blocks in prefixes}
+Suppose $\alpha,\beta$ both satisfy \eqref{ui}. For every sufficiently large $N$, suppose their length-$N$ prefixes contain $b_N=o(N)$ pairs of matching blocks. Each block is contiguous in its original prefix, the blocks in each prefix are disjoint, and paired blocks agree as words. Their orders may differ. Let $r_N=o(N)$ be the number of uncovered positions in each prefix.
+
+Write $\mathcal E_N^\alpha,\mathcal E_N^\beta$ for the two empirical distributions. For a word $w$ of length $h$, occurrences inside matched blocks cancel in the difference of the counts. In each prefix at most $r_N$ starts lie outside the blocks, and at most $h-1$ starts per block can cross its right endpoint. Thus
+\[
+ \big|\mathcal E_N^\alpha[w]-\mathcal E_N^\beta[w]\big|
+ \le\frac{r_N+(h-1)b_N}{N}\longrightarrow0 .
+\]
+By tightness, $\cM_\alpha=\cM_\beta$. Theorem~\ref{main} gives equality of the respective Hausdorff, packing and upper box dimensions, and also of the lower box dimensions if the common limit law is unique.
+
+This includes changing $o(N)$ digits in each prefix, by matching the intervening runs. In \eqref{example} we can omit the exceptional digits and the unfinished round, leaving $b_N+r_N=O(\sqrt N)$. A permutation of an infinite list of blocks may instead move a positive proportion of the digits across the end of a prefix. Appendix~\ref{reorder} gives an example with different Hausdorff dimensions.
+
+\head{The logarithmic tail}
+Bounded logarithmic averages alone do not imply \eqref{ui}. For example set $a_{k^2}=\lceil e^{Ck}\rceil$, $C>0$, with all other digits equal to one. The limiting law is $\delta_{\overline1}$, but the left side of \eqref{ui} is $C/2$, since $\sum_{k\le\sqrt N} Ck/N\to C/2$. Even though $\max_{i\le N}x_i=o(N)$, the bounded part in \eqref{boundedpart} has the same limit in the mean as for the constant string of ones. Consequently,
+\[
+ \lim_{N\to\infty}\frac{\log q_N}{N}
+ =\ell(\delta_{\overline1})+\frac C2
+ =\log\frac{1+\sqrt5}{2}+\frac C2 .
+\]
+
+\head{R\'enyi dimensions}
+If there is one empirical limit $\law$ and \eqref{ui} holds, the dyadic R\'enyi dimensions of the image measure exist,
+\[
+ D_s(\mu_\alpha)=\lim_{k\to\infty}
+ \frac{\log\sum_{I\in\mathcal D_k}\mu_\alpha(I)^s}{(1-s)k\log 2},
+ \qquad 0<s<1 .
+\]
+Indeed, along $k=k_n$ this follows from \eqref{lyap} and Theorem~\ref{pressure}. Since $x_{n+1}=o(n)$ by \eqref{abscont}, the gaps $k_{n+1}-k_n=o(k_n)$ are filled by the refinement estimate in \eqref{cheap}. Consequently,
+\begin{equation}\label{renyi}
+ (1-s)D_s(\mu_\alpha)=s+\frac{\cP(s,\law)}{\ell(\law)},\qquad
+ D_s(\mu_\alpha)=\frac{s}{1-s}\ \Longleftrightarrow\ s=\dH\Sigma_\alpha .
+\end{equation}
+Replacing $\lambda_\alpha$ by $\nu_\alpha$ in the pushforward would give the uniform measure, for which the last equation only detects $1/2$.
+
+\subsection{A two-scale consequence}\label{twoscale}
+We record separately a local covering estimate in the case of a single empirical limit. Recall that the quasi-Assouad dimension is the limit as $\delta\downarrow0$ of the least upper exponents in \eqref{qa} below (the infimum over $t$).
+
+\begin{prop}\label{quasi}
+Suppose \eqref{ui} holds and $\mathcal E_N\to\law$. For every $\delta>0$ and $t>D(\law)$ there exists $C_{\delta,t,\alpha}$ such that
+\begin{equation}\label{qa}
+ N_r(B(x,R)\cap\Sigma)\le C_{\delta,t,\alpha}(R/r)^t,\qquad
+ x\in\Sigma,\quad 0<r\le R^{1+\delta}<R<1.
+\end{equation}
+Consequently the quasi-Assouad dimension and every Assouad spectrum value at parameter $0<\vartheta<1$ equal $D(\law)$.
+\end{prop}
+\begin{proof}
+Fix $D(\law)<s<\min(1,t)$ and a small $\epsilon>0$. Choose $B$ with $e_B<\epsilon/4$ and use the chain above. Put $P=\cP(s,\law)<0$. By \eqref{convert}, \eqref{loss} and Proposition~\ref{many} applied to a maximizing single segment, for chain levels $u\le v$ we have
+\[
+ |\log Z_v-s\log q_v-vP|\le C_B+\epsilon v,\qquad
+ G_{u,v}\le C_B+\epsilon v,\qquad
+ q_{n_j}/q_{n_{j-1}}\le C_B e^{\epsilon n_j}.
+\]
+Here constants can depend on the fixed string and $\epsilon$. Since $U_{u,v}\le\log Z_v-\log Z_u+G_{u,v}$, for each $I\in\cI_u$,
+\[
+ \sum_{D\in\cI_v,\,D\subset I}\left(\frac{\diam D}{\diam I}\right)^s
+ \le C_B(q_u/q_v)^s e^{U_{u,v}}
+ \le C'_B e^{(v-u)P+3\epsilon v}.
+\]
+Stop first at diameter at most $R$ and then at diameter at most $r$. All positive stopping indices are at most $K=C_B+K_0\log(1/r)$ with $K_0=4/\log 2$. Indeed, at either stop $n_j$ with a nontrivial preceding level,
+\[
+ r<\diam I_{n_{j-1}}(x')\le C_B/q_{n_{j-1}}
+ \le C_B 2^{-(n_{j-1}-1)/2}
+\]
+for a point $x'$ on the branch. Eventually $n_j\le2n_{j-1}$ by \eqref{loss}. The finitely many earlier levels are absorbed in the additive constant.
+
+At each level at most four preceding hulls of length greater than $R$ meet $B(x,R)$. This gives at most $C_B(1+K)e^{\epsilon K}$ first stops intersecting the ball. For such a stop $I$ at level $u$ and any chain level $u\le v\le K$, the bound on the relative diameter sum gives
+\[
+ \#\{D\in\cI_v:D\subset I,\ \diam D>r\}
+ \le C_B e^{3\epsilon K}(R/r)^s ,
+\]
+since $P<0$ and $\diam I\le R$. Each such parent contributing to the second stop has at most $C_B e^{\epsilon K}$ children. Including first stops already of diameter at most $r$, we obtain
+\[
+ N_r(B(x,R)\cap\Sigma)\le C_B(1+K)^2 e^{5\epsilon K}(R/r)^s.
+\]
+Since $\log(R/r)\ge\delta\log(1/r)/(1+\delta)$, choose $5\epsilon K_0<(t-s)\delta/(1+\delta)$ to get \eqref{qa}. Restricting to $r=R^{1/\vartheta}$ gives the corresponding upper estimate for the Assouad spectrum. Conversely, if an exponent $h$ works at that ratio, a cover at scale $R$ gives $N_r(\Sigma)\le C N_R(\Sigma)(R/r)^h$. Taking logarithms and using the common box dimension at both scales gives $D(\law)\le\vartheta D(\law)+(1-\vartheta)h$. This proves both lower bounds.
+\end{proof}
+
+\section{Oscillation over disjoint segments}\label{stat}
+We prove Proposition~\ref{many}. The question is whether the two means in \eqref{bridge} can have different exponential growth. We first force such a difference to appear on a finite portion of a chain where the arithmetic growth is controlled.
+
+\subsection{A finite criterion}
+Insert as many mutually $J$-separated primary cuts as possible in $[1,N]$, keeping all prescribed endpoints. Inserting cuts does not change \eqref{condmass}. In this section and Appendices~\ref{mix}--\ref{transfer}, use \emph{chain indices}: for $n_1<\cdots<n_t$ write $Q_j=q_{n_j}$, $P_j=\chi_{Q_j}$, $d_j=d_{n_j}$ in the original notation, and similarly index the partitions and $T,U,V,G$ by chain position. Put
+\[
+ H_j=\log(Q_{j+1}/Q_j),\qquad A_{u,v}=\log(Q_v/Q_u).
+\]
+Conditioning on an intermediate partition gives subadditivity of $U,G$ and superadditivity of $V$. For $u<v$,
+\begin{equation}\label{rough}
+ c_s(v-u)\le V_{u,v}\le U_{u,v}\le(1-s)(C_B+A_{u,v}).
+\end{equation}
+Indeed each descendant has conditional $\lambda$-mass at most $\rho^{v-u}$, so $c_s=(1-s)\log(1/\rho)$ works. The upper bound follows by concavity since the number of descendants is at most $C_B Q_v/Q_u$.
+
+\begin{lemma}\label{criterion}
+For $D,\eps>0$ there exist $\theta\in(0,1/8)$, $\zeta,\delta>0$ and an integer $l_*$ with the following property. Fix $l_0\ge l_*$ and $K<\infty$. Suppose $b-a\ge2l_0$, $A_{a,a+2l_0}\le K$, and for all $j=a+l$, $l\ge l_0$, $j\le k\le\min(b,j+3\theta l)$ one has
+\begin{equation}\label{conditions}
+ A_{j,k}\le D(k-j)+\zeta l,\qquad
+ U_{a,j}+U_{j,k}+U_{k,b}-U_{a,b}\le\delta l ,
+\end{equation}
+Then $G_{a,b}\le\eps(b-a)+C(l_0,K)$ uniformly in the chain and the frequency.
+\end{lemma}
+Appendices~\ref{mix} and \ref{transfer} prove this criterion. The second inequality measures how much is lost by maximizing the sums independently on three consecutive parts of the segment.
+
+\subsection{Long jumps}
+The bound needed in going from chain indices back to original indices is
+\begin{equation}\label{badjump}
+ \lim_{K\to\infty}\limsup_N\frac1N
+ \sum_{\substack{j<t\\ H_j>K}} H_j\le e_B .
+\end{equation}
+In fact $\sum H_j=O(N)$, so there are $O(N/K)$ such jumps. By maximality, outside $J$ positions at each end of a jump every interior cut is bad. The end portions cost $o(N)$ in the iterated limit by \eqref{abscont} with $B$ fixed. The remaining sum is bounded by the bad-cut sum defining $e_B$, since $H_j\le\sum_{i=n_j+1}^{n_{j+1}}x_i$. This argument allows positive escape of the jump means for a fixed $B$.
+
+\subsection{A stationary array}
+Pass to a subsequence on which $t/N$ converges. Suppose first that the limit is positive. Average the shifts of the arrays $(H_i,U_{i,j},V_{i,j})$ over the $t$ possible origins, filling unavailable coordinates with zeros. Take a weak limit $\mathbb P$ in the countable product of copies of $[0,\infty]$. Each fixed window meets the boundary with vanishing probability, so the limit is stationary. Truncation gives $\E H_0<\infty$. By \eqref{rough} every fixed coordinate is almost surely finite and integrable. The subadditive and superadditive inequalities pass to the limit. Lemma~\ref{criterion} also passes whenever its hypotheses hold with strict slack, since a strict violation is open in finitely many finite coordinates. Taking rational $\eps>0$ and positive integers $D,l_0,K$ gives a countable family of tests, including all integer origins and all finite lengths.
+
+We claim that
+\begin{equation}\label{stat0}
+ \lim_{r\to\infty}\E_{\mathbb P}G_{0,r}/r=0 .
+\end{equation}
+Work on an ergodic component with the preceding properties. By the subadditive ergodic theorem \cite{Kingman}, $G_{0,n}/n\to g_*$ almost surely, where $g_*=\inf_r\E G_{0,r}/r$ on this component. Put $d=\E H_0$ there. Suppose $g_*>0$. Choose a rational $0<\eps<g_*/4$, an integer $D>d$ and the parameters in Lemma~\ref{criterion}. For every $\tau_0>0$ and almost every origin the following inequalities hold eventually for all $t$ and all $0\le i\le j\le t$,
+\begin{equation}\label{erg}
+ A_{i,j}\le d(j-i)+\tau_0 t,\qquad
+ G_{i,j}\le g_*(j-i)+\tau_0t .
+\end{equation}
+The first follows by subtracting two prefix sums. For the second choose $r$ with $\E G_{0,r}/r<g_*+\tau_0/4$. Splitting into intervals of length $r$ and averaging over starting residues bounds the two incomplete intervals by \eqref{rough}, giving
+\[
+ G_{i,j}\le\frac1r\sum_{l=i}^{j-1}G_{l,l+r}
+     +C_{B,r}\left(1+\max_{0\le l<t}H_l\right).
+\]
+Integrability and Borel--Cantelli imply $H_l/l\to0$ almost surely. Birkhoff's theorem gives an $o(t)$ error uniformly in prefix lengths up to $t$ for the sum on the right. This proves \eqref{erg}.
+
+\head{Choosing the starting position}
+Take $\tau_0<g_*/4$ so small that $(1+3\theta)\tau_0<\zeta$ and $3(1+3\theta)\tau_0<\delta$. Call an origin admissible if \eqref{erg} holds for all $t\ge l_0$ and $A_{0,2l_0}<K$ there. Choose $l_0\ge l_*$ and then $K$ so that
+\[
+ \E[(1+U_{0,1})\id_{\{\text{origin fails}\}}]<\tau_0/8 .
+\]
+On a typical array and for large $n$ set
+\[
+ Z_i=G_{i,n}-(g_*-\tau_0)(n-i),\qquad M_i=\max_{i\le j\le n} Z_j.
+\]
+We have $M_0\ge3\tau_0 n/4$, $M_n=0$. At a strict drop $i$, $M_i=Z_i$ and $M_i-M_{i+1}\le U_{i,i+1}$ by subadditivity. By the ergodic theorem the total drop at inadmissible positions is less than $\tau_0 n/4$. The last fixed number of positions contribute $o(n)$ by integrability. Thus there are admissible drops $a$ with $n-a$ arbitrarily large. Since $Z_a\ge Z_k$,
+\[
+ G_{a,n}-G_{k,n}\ge(g_*-\tau_0)(k-a)\qquad(a\le k\le n).
+\]
+For $j=a+l$ and $k$ in Lemma~\ref{criterion} take $t=k-a$ in \eqref{erg} at this origin. Superadditivity of $V$ and the last inequality give
+\[
+\begin{aligned}
+ U_{a,j}+U_{j,k}+U_{k,n}-U_{a,n}
+ &\le G_{a,j}+G_{j,k}+G_{k,n}-G_{a,n}\\
+ &\le 3\tau_0(k-a)<\delta l.
+\end{aligned}
+\]
+Also $A_{j,k}\le d(k-j)+\tau_0(k-a)<D(k-j)+\zeta l$. The criterion now implies
+\[
+ (g_*-\tau_0)(n-a)\le G_{a,n}\le\eps(n-a)+C(l_0,K),
+\]
+a contradiction. Therefore the limiting slope vanishes on almost every component. The expectation assertion of the subadditive ergodic theorem gives \eqref{stat0}.
+
+\subsection{Returning to the prescribed segments}
+Fix $r,K$ and set $C_{r,K}=(1-s)(C_B+rK)$. By \eqref{rough}, any interval $W$ of at most $r$ edges satisfies
+\[
+ G(W)\le\min(G(W),C_{r,K})+(1-s)\sum_{j\in W}H_j\id_{\{H_j>K\}} .
+\]
+Partition each prescribed segment into full intervals of length $r$ and at most two shorter end intervals, once per residue class. Average over the residues. Each long edge contributes at most once in each partition, because the prescribed interiors are disjoint. Thus
+\[
+\begin{aligned}
+ \sum_{[a,b]\in\mathcal S_N}G_{a,b}
+ &\le\frac1r\sum_{i=1}^{t-r}\min(G_{i,i+r},C_{r,K})\\
+ &\quad +2C_{r,K}|\mathcal S_N|+(1-s)\sum_{j<t}H_j\id_{\{H_j>K\}} .
+\end{aligned}
+\]
+Divide by $N$. Use the bounded function
+\[
+ (U,V)\longmapsto
+ \begin{cases}
+ \min\{(U-V)_+,C_{r,K}\},& U,V<\infty,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+It agrees with the truncation in the sum since $V\le U$, and is continuous at all finite pairs, hence almost everywhere under the limit law. The first term after normalization therefore has upper limit at most $\E_{\mathbb P}G_{0,r}/r$. If $t/N\to0$ the truncated term instead tends to zero directly. Send $K\to\infty$ and then $r\to\infty$. Equations \eqref{badjump} and \eqref{stat0} prove Proposition~\ref{many}.
+
+\appendix
+
+\section{Operator estimates at auxiliary cuts}\label{op}
+The estimates in this appendix have constants depending on $B'$. The purposes of \eqref{blockinverse} and \eqref{short} are different. The former controls growth of formal solutions in Appendix~\ref{geom}. The latter prevents concentration on short intervals in Appendix~\ref{mix}.
+
+\subsection{Two representations of the polynomial}
+Set $e(v)=e^{2\pi\ii v}$ and $b_j=b(j\alpha)$. Take unitaries $U,V$ with $UV=e(\alpha)VU$ and define
+\[
+ H=U+U^*+V+V^*,\qquad W_{u,v}=e(-\alpha uv/2)U^u V^v.
+\]
+We use the canonical trace $\tau$ taking the constant coefficient, the associated finite von Neumann algebra, and $\|X\|_2^2=\tau(X^*X)$. Write $\mathcal V_d$ for the span of the monomials with $|u|,|v|\le d$.
+
+In the standard representation $(Uu)_j=u_{j+1}$ and $(Vu)_j=e(t+j\alpha)u_j$. In the sine representation the only nonzero entries in row $j$ are
+\[
+ U_{j,j-1}=e((x-1/2+j\alpha)/2),\qquad
+ V_{j,j-1}=e(-(x-1/2+j\alpha)/2).
+\]
+Their sum equals $b(x+j\alpha)$, so $H=J_x$. This is the singular Jacobi representation used in \cite{BJK}. Normalized phase averages of any diagonal entry in either representation, over periods one and two respectively, give $\tau$. This follows first on monomials. Applying the identity to $(X^*X)^m$ and taking $2m$th roots bounds the trace representation norm by the supremum of the phase norms. Conversely the phase spectral measures of $X^*X$ at every coordinate are supported in $[0,\|X\|^2]$ for almost every phase by positivity. Continuity extends the norm bound to all phases for polynomials. Thus $\nu$ is the distribution of $H$ in the trace and $\supp\nu=\Sigma$ by faithfulness and the common spectrum in the standard representation. Also $\lambda(\Sigma)=1$.
+
+For finitely supported sequences $u,v$, put
+\[
+ \gamma_{d,l}=\prod_{r=1}^l b_{d-l+r}/b_r,\qquad
+ X_d(u,v)=\sum_{l,k}u_l v_k W_{d-l-k,k-l}.
+\]
+where $0\le l\le d$ in the first formula and $\gamma_d$ is zero otherwise. The Jacobi and Weyl expansions below are those of Li and You \cite[Lemma 6.2 and (6.31)]{LY}. We give the computation to specify the phases.
+\begin{equation}\label{identity}
+\begin{aligned}
+ \chi_d(H)&=X_d(\gamma_d,\gamma_d),\\
+ G_d(z)&=\sum_{l=0}^d\gamma_{d,l}z^l
+ =\prod_{r=0}^{d-1}(1+ze((r-(d-1)/2)\alpha)).
+\end{aligned}
+\end{equation}
+Indeed, the generating identity follows from
+$\gamma_{d+1,k}=e(-k\alpha/2)\gamma_{d,k}+e((d+1-k)\alpha/2)\gamma_{d,k-1}$.
+The recurrence $\chi_{d+1}(X)=X\chi_d(X)-b_d^2\chi_{d-1}(X)$ gives
+\[
+ (\chi_d(J_x)u)_j=\sum_l\gamma_{d,l}\prod_{r=0}^{d-1} b(x+(j+l-r)\alpha)\,u_{j-d+2l}.
+\]
+For an interior displacement put $v=x+(j+l)\alpha$. After the common factors are removed, the induction step is
+\[
+\begin{aligned}
+ \gamma_{d+1,l} b(v)b(v-d\alpha)
+ &=\gamma_{d,l} b(v-l\alpha)b(v-d\alpha)\\
+ &\quad+\gamma_{d,l-1} b(v-(l-1)\alpha)b(v)-b_d^2\gamma_{d-1,l-1}.
+\end{aligned}
+\]
+This is the sine addition formula using
+$b_l\gamma_{d,l}=b_{d+1-l}\gamma_{d,l-1}=b_d\gamma_{d-1,l-1}$. The outer displacements are single products. The centered product is
+\[
+ \prod_{r=0}^{d-1} b(y+(r-(d-1)/2)\alpha)
+ =\sum_{k=0}^d\gamma_{d,k}e((d-2k)(y-1/2)/2).
+\]
+With $y=x+(j+l-(d-1)/2)\alpha$ the summand is identified by
+\[
+ (W_{u,v})_{j,j-u-v}=e\big((u-v)(x-1/2+(j-(u+v-1)/2)\alpha)/2\big)
+\]
+which gives the first identity in \eqref{identity}.
+
+\subsection{Reversing a continued fraction}
+At an auxiliary cut write $q=q_n$, $p=p_n$, $\beta=p/q$, $\sigma=q_{n-1}/q$, $\delta=q\alpha-p$ and $h=q|\delta|$. Then
+\[
+ c\le h\le1-c,\quad q_{n+2}>2q,\quad q_{n+2}\le e^{2B'}q,\qquad
+ \|m\alpha\|_{\T}\ge c/q\quad(1\le m\le2q).
+\]
+Indeed $h^{-1}=a_{n+1}+[0;a_{n+2},\ldots]+\sigma$ and $\sigma\ge e^{-B'}$. The separation follows by best approximation. The convergent denominators $r_j$ of $\sigma=[0;a_n,\ldots,a_1]$ satisfy $2^{(j-1)/2}\le r_j\le e^{B' j}$. Thus for some $\kappa>1$ and $\eta=1/(2\kappa)$,
+\begin{equation}\label{disc}
+ \begin{aligned}
+ r_{j+1}&\le C r_j^\kappa,\qquad \|m\sigma\|_{\T}\ge c m^{-\kappa}\quad(1\le m<q),\\
+ \left|\#\{j\in I:j\sigma\in D\bmod1\}-|I||D|\right|&\le C R^{1-\eta}.
+ \end{aligned}
+\end{equation}
+The counting bound is for arcs $D$ and consecutive integer intervals $I$ of length at most $C_0R$, where $1\le R\le q$, with constants allowed to depend on $C_0$. For the second bound use $r_j\le m<r_{j+1}$. For the last choose $r_j\le\sqrt R<r_{j+1}$. In each block of $r_j$ consecutive terms the orbit is within $1/r_j$ of a translated grid, so the discrepancy is $O(R/r_j+r_j)$.
+
+For a cyclic sequence $f$ set $\mathcal W(f)=\|f\|_\infty+V_2(f)$, where $V_2$ is the supremum of the square root of the sum of squared absolute increments over cyclically ordered points in one circuit. This norm is translation and reflection invariant and submultiplicative by the product rule. Put
+\[
+ g_u(v)=\sum_j u_j e(jv),\qquad W(u)=\sup_v\mathcal W_k(g_u(v+k\beta)).
+\]
+
+\head{Cotangent sums}
+For $y_j=y+j\beta=(m+\zeta)/q\bmod1$, use centered residues $m$ and a common $|\zeta|\le1/2$. Put $f_j=q^{-1}\cot(\pi y_j)$, setting the $m=0$ entry to zero. One may also remove $m=\pm1$. Then
+\begin{equation}\label{cot}
+ \mathcal W_k\left(\sum_{j<k}(f_j-\bar f)\right)\le C,\qquad
+ \bar f=q^{-1}\sum_{j=0}^{q-1} f_j .
+\end{equation}
+Here the prefix starts at $j=0$. On each signed part of $R\le|m|<2R$ the supremum and total variation as a function of $m$ are $O(1/R)$. The condition $j<k$ means that $\pm m\sigma$ lies in a translated arc of length $k/q$, since $p^{-1}\equiv\pm q_{n-1}\bmod q$. By \eqref{disc} and summation by parts, the centered prefix for that part has supremum $O(R^{-\eta})$ and total variation $O(1)$ in $k$. Sum $V_2^2\le2\|\cdot\|_\infty\operatorname{Var}$ after taking square roots over dyadic $R$. At $y=0$ the symmetric tail $|m|>T$ has uncentered prefix bound $O(T^{-\eta})$ by cancellation of its mean.
+
+Let $\gamma=\gamma_q$, $c_j=(-1)^{(p+1)j}\gamma_{q-1,j}$ for $0\le j<q$, and let $|u|_q$ be the distance to $q\Z$. Then
+\begin{equation}\label{coeff}
+ \prod_{j=1}^{q-1}|b_j|\asymp q,\quad c_j>0,\quad \mathcal W(c)\le C,\quad
+ |\gamma_l|\le C/|pl|_q\quad(0<l<q).
+\end{equation}
+Indeed $j\alpha$ and $j\alpha-\delta$ lie within $(1-c)/q$ of $j\beta$, without crossing an integer for $1\le j<q$. In the log of the product relative to the rational product $q$, the linear term is $\pi\delta\sum_{j=1}^{q-1}(j/q)\cot(\pi j\beta)$, bounded by \eqref{cot} and summation by parts. The quadratic errors sum to $O(1)$. Also $c_j=\prod_{r=1}^j b(r\alpha-\delta)/b(r\alpha)>0$ and
+\[
+ \log c_j=-\pi\delta\sum_{r=1}^j\cot(\pi r\beta)+\sum_{r=1}^j O(|pr|_q^{-2})
+\]
+has bounded $\mathcal W$ since the error prefixes have bounded total variation. Apply the Lipschitz bound for the exponential on this bounded range. Finally $\gamma_l=(b_q/b_l)\gamma_{q-1,l-1}$ gives \eqref{coeff}.
+
+
+\subsection{The generating function on the circle and inside it}
+We need the two estimates
+\begin{equation}\label{orbit}
+ W(\gamma)\le C,\qquad
+ \max_{|z|=\exp(-1/L)}|G_q(z)-1|\le C(L/q)^\eta\quad(1\le L\le q).
+\end{equation}
+For the first take $y_j=1/2-v+(j-(q-1)/2)\beta$. The rational product is $1+z^q$. Reversing the order of the original factors and reindexing by $j=(r+k)\bmod q$ gives
+\[
+ G_q(e(v-k\beta))=(1+e(qv))\prod_{j=0}^{q-1}\frac{b(y_j+u_{jk})}{b(y_j)},\quad
+ u_{jk}=\frac{\delta}{q}\big(j-k+q\id_{j<k}-(q-1)/2\big).
+\]
+The phase factors cancel since $\sum_j u_{jk}=0$. For $|m|\ge2$ take the real log of the ratio. Its summed linear term is $\pi q\delta(S_k-\bar S)$, where $S_k$ is the centered prefix in \eqref{cot} with the three residues $0,\pm1$ removed and $\bar S$ is its cyclic mean. Indeed $u_{j,k+1}-u_{jk}=\delta(\id_{j=k}-1/q)$ and the mean of $u_{jk}$ over $k$ is zero. The remainder for each residue has supremum and total variation $O(|m|^{-2})$, since both the supremum and the variation of the shift are $O(1/q)$. For $m=\pm1$ the ratios have bounded supremum and variation. Combine the $m=0$ factor with $1+e(qv)$ using $|1+e(qv)|=2|\sin\pi\zeta|$. This cancels its small denominator, and zeros are handled by continuity. Submultiplicativity gives the first estimate.
+
+For the second estimate put $T=q/L$ and $g_0(t)=\log(1-e^{-1/L}e(t))$, with the branch continued from the open disk at zero. Incorporate the phase of $-z$ in a centered rational grid $t_j$ of step $\beta$. The actual shift is $v_j/q$, where $v_j=(j-(q-1)/2)\delta$. In circular order the sum of $v_j$ over any $O(R)$ consecutive grid points is $O(R^{1-\eta})$. Indeed the corresponding $j/q$ are a translated orbit of step $\pm\sigma$, so \eqref{disc} applies after integrating indicators to recover $j/q$. For $d_j^*=q\|t_j\|_\T$,
+\[
+ |g_0^{(k)}(t_j+v/q)|\le Cq^k/(T+d_j^*)^k,\qquad k=1,2,\quad |v|\le1/2 .
+\]
+The quadratic errors sum to $O(1/T)$. On either side of zero in $d_j^*\le T$ and $R<d_j^*\le2R$ the supremum and total variation of $g_0'/q$ are $O(1/R)$, taking $R=T$ on the central interval. Summation by parts gives a total linear error $O(\sum_{j\ge0}(2^jT)^{-\eta})$. The rational product differs from one by at most $e^{-T}$, proving \eqref{orbit}.
+
+\subsection{A cyclic matrix estimate}
+For two cyclic sequences define
+\[
+ K_{kl}=q^{-1}\sum_{j\bmod q} B_1(j)e(j(k-l)\beta)B_2(k+l).
+\]
+Then
+\begin{equation}\label{matrix}
+ \|K\|\le C\mathcal W(B_1)\mathcal W(B_2).
+\end{equation}
+If both ordinary cyclic Fourier transforms vanish on $|m|_q<T$ for a dyadic $1\le T\le q/8$, the right side gains a factor $T^{-\eta/2}$.
+
+\begin{proof}
+Normalize both norms to one. For dyadic $R\le R_*$ with $q/8<R_*\le q/4$ use the Fej\'er convolution $\Pi_R$ of multiplier $(1-|m|_q/R)_+$, and set $\Pi_{2R_*}=1$ (the identity). Write $H_R=1-\Pi_R$, $\Delta_R=\Pi_{2R}-\Pi_R$. If a multiset $\mathcal S$ has at most $M_0$ points in each arc of length $q/R$, then
+\begin{equation}\label{sample}
+ \sum_{k\in\mathcal S}|(H_D f)_k|^2\le C M_0 V_2(f)^2,\qquad D=R,2R .
+\end{equation}
+For a fixed displacement $j$, each short arc from $k$ to $k-j$ meets at most $O(M_0(1+R|j|_q/q))$ others. Greedy coloring splits the arcs into at most that order of disjoint families. Each family contributes at most $V_2(f)^2$ to the sum of squared increments. Applying Minkowski's inequality to the Fej\'er average gives \eqref{sample}, since
+\[
+ \sum_{j\bmod q}\frac{C(R/q)\sqrt{1+R|j|_q/q}}{(1+R|j|_q/q)^2}\le C'.
+\]
+For all points of the circle take $M_0\le Cq/R$. Parseval then gives $\|\widehat{\Delta_R f}\|_2\le C R^{-1/2} V_2(f)$ with Fourier normalization $1/q$. The support is in $|m|_q\le8R$. By \eqref{disc}, $\Lambda_R=\{j\bmod q:|pj|_q\le8R\}$ has at most $CR^{1-\eta}$ points per arc of length $q/R$.
+
+Terms with a constant factor $\Pi_1$ are diagonal or convolution operators of bounded norm. The remaining bilinear expression telescopes as
+\[
+ \sum_R\big(K[\Delta_R B_1,H_R B_2]+K[H_{2R}B_1,\Delta_R B_2]\big).
+\]
+For the first term sum over $k-l\in\Lambda_R$ in each row or column. Cauchy--Schwarz and \eqref{sample} give $CR^{-1/2} R^{(1-\eta)/2}$. In Fourier coordinates the second term acts by
+\[
+ \sum_m\widehat{\Delta_R B_2}(m)(H_{2R}B_1)_{p^{-1}(t-m)}\widehat f(t-2m).
+\]
+For fixed output $t$ the indices $p^{-1}(t-m)$ are distinct as $m$ varies modulo $q$. For fixed input $s=t-2m$ they are $p^{-1}(s+m)$, again distinct. Both sets lie in translates of $\Lambda_R$. Summing over $m$ with multiplicity when two modes give the same matrix entry yields the same row and column bounds, including for even $q$. The Schur test and summation over dyadic $R$ prove \eqref{matrix}. When both transforms vanish below $T$, start the telescoping at $H_T$, obtaining the claimed gain.
+\end{proof}
+
+For sequences $u,v$ supported in $[-q,2q]$ we deduce for all $d$ that
+\begin{equation}\label{Xbound}
+ \|X_d(u,v)\|\le C W(u)W(v).
+\end{equation}
+If both are supported where $|pl|_q\ge T$, the right side gains the same factor $T^{-\eta/2}$. Indeed, in the sine representation take row $-2k+\epsilon$ and column $-2l+\epsilon-d$, $\epsilon=0,1$. Removing unit row and column factors leaves
+\[
+ S^\alpha_y(k,l)=u_{k-l}\,g_v((k+l)\alpha-y)
+\]
+with the phase constants absorbed into $y$. Split into consecutive $q$ by $q$ blocks. Only boundedly many block diagonals occur. In each block absorb the origin shift into $y$ and expand in the shift $-(k'+l')(\alpha-\beta)$ in local coordinates. Bernstein's inequality bounds the $j$th derivative by $(4\pi q)^j\sup_y\|S^\beta_y\|$. Multiplication on the left and right by coordinate powers costs in total at most $(2q)^j$ by the binomial formula. Since $q^2|\alpha-\beta|\le1$, the series costs at most $e^{8\pi}$. In the rational case the Bloch substitution $f(l)=e(-tl)z_{l\bmod q}$ gives fibers
+\[
+ \sum_{r\equiv k-l\bmod q} u_r e(tr)\,g_v((k+l)\beta-y).
+\]
+These are \eqref{matrix} for $B_1(j)=g_u(t-j\beta)$ and $B_2(j)=g_v(j\beta-y)$, including repeated residues. Their ordinary Fourier frequencies are precisely the signed residues of $pl$ on the respective supports, up to cancellations.
+
+By \eqref{identity}, \eqref{orbit} and \eqref{Xbound}, $\|\chi_q(H)\|\le C$. We also have
+\begin{equation}\label{adj}
+ \|\chi_{q-1}(H)\|\le C q .
+\end{equation}
+Absorb the linear signs $(-1)^{(p+1)j}$ in row and column factors and in $y$, leaving $c$ in both positions. Dividing the rational fiber by $q$ and reflecting its column index gives
+\[
+ c_{[k+l]}e(t[k+l])\,q^{-1}\sum_j c_j e(j((k-l)\beta-y)),
+\]
+where $[r]\in\{0,\ldots,q-1\}$ is the representative and $0\le t<1/q$. Write $y=y_0+s/q$, $|y_0|\le1/q$, $s\in\Z$. Translate the row index to absorb $s/q$. The two sequences in \eqref{matrix} are then translates of $c_j e(-jy_0)$ and $c_j e(tj)$, with variation controlled by \eqref{coeff}. The block expansion above transfers this bound to $\alpha$.
+
+
+\subsection{Two short compressions}
+For dyadic $1\le T\le q/8$ set
+\[
+ (a_T)_l=\big[2(1-|pl|_q/(2T))_+-(1-|pl|_q/T)_+\big]\gamma_l,\qquad b_T=\gamma-a_T .
+\]
+Set $a_T=\gamma$ for $T>q/8$. The two Fej\'er multipliers act on the cyclic orbit appearing in $W$, so \eqref{coeff}, \eqref{orbit} and \eqref{Xbound} imply
+\begin{equation}\label{tails}
+ \|a_T\|_1\le C\log(2T),\quad \|b_T\|_2^2\le C/T,\quad
+ W(b_T)\le C,\quad\|X_q(b_T,b_T)\|\le C T^{-\eta/2}.
+\end{equation}
+If $1\le l\le L\le\epsilon q$ then $|pl|_q\ge c(q/L)^{1/\kappa}$ by \eqref{disc}, since $l/q\equiv\pm(pl\bmod q)\sigma\bmod1$. Choose $T\asymp c'(q/L)^{1/\kappa}$ dyadic with $c'$ small enough that $(a_T)_l=0$ in this range.
+
+\head{The standard representation}
+Split $P=\chi_q(H)$ into blocks of $q$ consecutive coordinates, and let $C_i$ map block $i+1$ into block $i$. An entry at local row $r$ and column $s$ has $r-s=l+k$ in \eqref{identity}. Thus $C_i$ is lower triangular with diagonal one. Compress to the same interval of length $L$ in both blocks. Terms with both indices positive are the corresponding compression of $X_q(b_T,b_T)$. Each of the two sums with just one positive index is a compression of a unitary times $G_q(Z)-1$ for a unitary $Z$. This uses
+$W_{v+lw}=W_vW_w^l e(-\alpha l(v\wedge w)/2)$, where $v\wedge w=v_1w_2-v_2w_1$.
+
+On the short block multiply rows and columns by $e^{-r/L}$ and $e^{s/L}$ relative to its initial index. The factor is $e^{-(l+k)/L}$ and the diagonal transformations and their inverses have bounded norm. The single sums now use $G_q(e^{-1/L}Z)-1$. Thus \eqref{tails} and \eqref{orbit} bound the original deviation from the identity by $C(T^{-\eta/2}+(L/q)^\eta)$. Make $\epsilon$ small so that this is at most $1/2$. Splitting $C_i$ into boundedly many such diagonal blocks, each has inverse norm at most two, and all off-diagonal blocks have bounded norm. Finite forward substitution gives
+\begin{equation}\label{blockinverse}
+ \sup_i\|C_i^{-1}\|\le C .
+\end{equation}
+
+\head{The sine representation}
+Let $E_I$ denote projection onto a lattice interval $I$ of length $L\le\epsilon q$. For $P=\chi_q(J_x)$ and $u$ supported in $I$ we have
+\begin{equation}\label{short}
+ \|E_{I+q}P u\|^2+\|E_{I-q}P u\|^2\ge c\|u\|^2 .
+\end{equation}
+Indeed the coefficients of the extreme displacements are $B_j=\prod_{r=1}^q b(x+(j+r)\alpha)$ and $B_{j-q}$. The $2q$ phases are $c/q$-separated, so at least one of the two groups stays $c'/q$ away from the integers. On this side the product has modulus bounded below. To see this, match the phases with the $q$ midpoints $(m+1/2)/q$. The displacements are $(w+v_j)/q$, $|w|\le1/2$, with the centered $v_j$ from the proof of \eqref{orbit}. At the four nearest grid points to zero the sine factors are comparable to $1/q$. On the remaining grid expand $\log|b|$. The constant shift cancels at first order by symmetry. The centered shifts give a bounded first order sum by the same dyadic summation by parts as in \eqref{orbit}, and the quadratic errors are absolutely summable. The midpoint product has modulus two. Thus $\max(|B_j|,|B_{j-q}|)\ge c$.
+
+In the compression $I+q\leftarrow I$ the displacement $q-2l$ allows only $1\le l\le L$ besides the extreme term. For $b_T$ in the second slot the error is bounded by the double tail in \eqref{tails}. For $a_T$ there, fix the second index. Weight the relative row $i$ and column $j$ by $\exp(i/(2L))$ and $\exp(-j/(2L))$. Since $i-j=-2l$ this gives $e^{-l/L}$. The single-unitary estimate and $\|a_T\|_1$ give total error
+\[
+ C\big(T^{-\eta/2}+(L/q)^\eta\log(2T)\big).
+\]
+Use the adjoint of the translated compression for the opposite side. Decreasing $\epsilon$ proves \eqref{short}.
+
+\section{Recovering geometry from two measures}\label{geom}
+We prove Proposition~\ref{geometry} and relate \eqref{dyad} to finite endpoint weights. In this appendix $q$ denotes an auxiliary denominator, $P=\chi_q$ and $g(z)=\int\log|z-u|\,d\nu(u)$.
+
+\subsection{Growth of solutions and the potential}
+For every polynomial $f$,
+\begin{equation}\label{potential}
+ g(z)\ge0,\quad |f(z)|\le\|f\|_\Sigma e^{(\deg f)g(z)},\quad
+ qg(z)\le C+\log^+|P(z)|
+\end{equation}
+Indeed for nonreal $z$ the Dirichlet determinants $D_m(z,t)$ on $0,\ldots,m-1$ in the standard representation satisfy
+\[
+ g(z)=\lim_m m^{-1}\int_0^1\log|D_m(z,t)|\,dt.
+\]
+For each fixed moment the boundary affects only a bounded number of rows of the trace. Thus the averaged empirical eigenvalue measures converge weakly to $\nu$, which gives the formula by continuity of the logarithm on the common compact real interval for nonreal $z$. The leading Laurent coefficient in the phase has modulus one. Jensen's formula gives $g\ge0$, also on the real axis by decreasing the height. Apply the maximum principle on the complement of $\Sigma$ to $\log|f|-(\deg f)g$. The bound $g\ge0$ controls the boundary and infinity is removable.
+
+For a formal solution $Hu=zu$ with $u_{-1}=0,u_0=1$ we have $u_m=D_m(z,t)$. Finite bandwidth gives $P(H)u=P(z)u$. Denote consecutive $q$-blocks by $u^{(l)}$ and their diagonal matrices in $P(H)$ by $A_l$. By \eqref{blockinverse},
+\[
+ C_l u^{(l+1)}=(P(z)-A_l)u^{(l)}-C_{l-1}^*u^{(l-1)},\qquad
+ \|C_l^{-1}\|+\|C_l\|+\|A_l\|\le C.
+\]
+Thus the sum of the norms of two successive blocks grows by a factor at most $C(1+|P(z)|)$ per step. The first two blocks are uniformly bounded in the phase for fixed $q,z$. For example,
+\[
+ \limsup_{l\to\infty}\frac1{lq}\int_0^1\log|D_{lq}(z,t)|\,dt
+ \le\frac{\log(C(1+|P(z)|))}{q},
+\]
+proving the last estimate in \eqref{potential}. If there is a primary cut, \eqref{future} supplies infinitely many auxiliary levels. On $\Sigma$ the last estimate then gives $g=0$. Finiteness of $g$ excludes atoms of $\nu$.
+
+\subsection{Radii and nearby roots}
+For real $x$ with $|P(x)|\le M$ write $r=r_q(x)$ for the unique positive solution $|P(x+\ii r)|=2M$. This includes every root and every spectral point. The Jacobi matrix is irreducible, so all roots are simple. By \eqref{potential}, Harnack's inequality in the upper half-plane and monotonicity in height,
+\begin{equation}\label{disk}
+\begin{aligned}
+ c\le qg(x+\ii r)&\le C,\\
+ \sup_{|z-x|\le Tr}qg(z)&\le CT,\qquad
+ \sup_{|z-x|\le Tr}|P(z)|\le C e^{CT}\qquad(T\ge1).
+\end{aligned}
+\end{equation}
+The lower bound follows from $2M\le\|P\|_\Sigma e^{qg(x+\ii r)}$. Vertical Harnack from height $r$ to $Tr$ costs a factor $T$. Horizontal motion by at most $Tr$ at that height costs an absolute factor. The lower half-plane follows by reflection. If $|x-y|\le Tr$ and $|P(y)|\le M$, Cauchy's estimate on the larger disk gives $r_q(y)\ge c_T r$. Interchanging the centers if $r_q(y)>r$ gives $r_q(y)\asymp_T r$.
+
+For auxiliary $Q>q$ at the same spectral point,
+\begin{equation}\label{rat}
+ c e^{-C Q/q}\le r_Q(x)/r_q(x)\le C q/Q .
+\end{equation}
+When $Q/q$ is large, $r_Q<r_q$ by \eqref{disk}. Then
+$c/q\le g(x+\ii r_q)\le(r_q/r_Q)C/Q$. On the disk of radius $2r_q$, \eqref{potential} bounds $\chi_Q$ by $C e^{C Q/q}$. The change in modulus at height $r_Q$ and Cauchy's estimate yield the lower bound. For bounded $Q/q$ apply the same disk argument in reverse to get the upper bound.
+
+Every $x\in\Sigma$ has a root $f$ within $Cr$. Otherwise $|x-f|>Tr$ for all roots, where $T$ is a large fixed number, and
+\[
+ \frac12\sum_{P(f)=0}\log(1+r^2/(x-f)^2)
+ =\log\frac{|P(x+\ii r)|}{|P(x)|}\ge\log2.
+\]
+Since $\log(1+T^2u)\ge (T^2/2)\log(1+u)$ for $0\le u\le T^{-2}$, the logarithmic increase between heights $r$ and $Tr$ is at least $(T^2/2-1)\log2$, contradicting \eqref{disk}.
+
+\subsection{Masses of balls}
+For a spectral point or a root $x$ and $T\ge1$ we claim
+\begin{equation}\label{balls}
+ \nu(B(x,Tr))\le CT/q,\qquad \lambda(B(x,Tr))\le CTqr .
+\end{equation}
+Also for $x\in\Sigma$,
+\begin{equation}\label{tiny}
+ q\nu(B(x,tr))\le C/\log(1/t)\qquad(0<t<1/2).
+\end{equation}
+For the first measure subtract the potentials at heights $Tr,2Tr$. The kernel difference is at least $\tfrac12\log(5/2)$ on $B(x,Tr)$. For \eqref{tiny}, positivity in \eqref{potential} gives
+\[
+ \log(1/t)\,\nu(B(x,tr))
+ \le \frac12\int\log\left(1+\frac{r^2}{(x-u)^2}\right)\dd\nu(u)
+ =g(x+\ii r)-g(x)\le C/q .
+\]
+At a root $f$, $|P(f+\ii Lr)|\ge 2ML$ by the product over roots. For a fixed sufficiently large $L$, \eqref{potential} and \eqref{disk} give $g(f+\ii Lr)-g(f+\ii r)\ge1/q$. The part outside $B(f,Ar)$ is at most $CL^2/(Aq)$ by the first ball estimate on dyadic shells. The kernel is at most $\log L$ inside. Hence $\nu(B(f,Ar))\ge c/q$ for a sufficiently large fixed $A$.
+
+For the second measure put $w=x+\ii Tr$ and
+\[
+ F(X)=\frac{P(w)-P(X)}{w-X},\qquad
+ R_y=(w-J_y)^{-1}=(P(w)-P(J_y))^{-1}F(J_y).
+\]
+By functional calculus $\|F(J_y)\|\le C|P(w)|/(Tr)$ and $\|(P(w)-P(J_y))^{-1}\|\le C/|P(w)|$. The polynomials in $J_y$ have trigonometric degree at most $q$ in the period-two variable $y$. Differentiating the product and applying Bernstein's inequality to both polynomials gives
+\[
+ \|\partial_y R_y\|
+ \le \frac{C}{|P(w)|}
+ \big(\|\partial_y F(J_y)\|+\|\partial_y P(J_y)\|\|R_y\|\big)
+ \le Cq/(Tr).
+\]
+At $y=0$ only the derivative of the broken bond contributes to the part of $R_0J'_0R_0$ mapping the negative to the nonnegative half-line. Its norm equals
+\[
+ 2\pi\|R_0\delta_0\|\|R_0^*\delta_{-1}\|
+ =2\pi\int |w-u|^{-2}\dd\lambda(u).
+\]
+Indeed this block is rank one and reflection followed by alternating signs identifies the half-lines. This gives the second bound in \eqref{balls} and, at $T=1$, $\int |F|^2\,d\lambda\le Cq/r$.
+
+At a root $f$ let $w_f,v_f$ be the squared absolute first and last coordinates of the normalized finite eigenvector. Since $\deg F<q$, $F(J_0)\delta_0$ equals the embedding of $F(J_q(0))\delta_0$. The finite spectral theorem gives
+\[
+ w_f(2M/r)^2\le\sum_{P(t)=0}w_t|F(t)|^2=\int|F|^2\dd\lambda\le Cq/r .
+\]
+By the eigenvector recurrence and the residue of the corner resolvent entry,
+\[
+ \sqrt{v_f/w_f}=\frac{|\chi_{q-1}(f)|}{\prod_{j=1}^{q-1}|b_j|}\le C,\qquad
+ \sqrt{v_f w_f}=\frac{\prod_{j=1}^{q-1}|b_j|}{|P'(f)|}\ge cqr.
+\]
+Here the upper bound uses \eqref{adj} and $qg(f)\le C$ in \eqref{potential}. The lower bound uses \eqref{coeff} and $r|P'(f)|\le|P(f+\ii r)|$. Consequently $w_f\asymp qr$ and $\int|F|^2\,d\lambda\ge cq/r$. On $|t-f|>Ar$ in the spectrum, $|F(t)|\le C/|t-f|$. By \eqref{balls} the tail integral is at most $Cq/(Ar)$. Increasing $A$ gives $\lambda(B(f,Ar))\ge cqr$.
+
+The two lower bounds pass to $x\in\Sigma$ with an enlarged constant $A$ by the nearby root and radius comparison. At a primary cut choose an auxiliary $Q$ by \eqref{future} with $A r_Q<t r_q$ for any fixed $t>0$. Since $Q/q$ is bounded depending on $t$, \eqref{rat} and the upper bounds give
+\begin{equation}\label{ballslow}
+ \nu(B(x,t r_q))\asymp_t q^{-1},\qquad
+ \lambda(B(x,t r_q))\asymp_t q r_q\qquad(x\in\Sigma).
+\end{equation}
+
+\subsection{A partition depending on one level only}
+Let $q$ be primary and $x\in\Sigma$, $r=r_q(x)$. Take $Q\ge Lq$ in \eqref{future} for a large constant $L$. At each $y\in B(x,2r)\cap\Sigma$ take a ball of radius $s_y=A r_Q(y)\le C(q/Q)r$. Extract a finite subcover by interiors, then choose disjoint balls greedily in decreasing order of radius. Their triples cover the indicated compact set. The two large-ball lower bounds and \eqref{balls} give
+\[
+ \#\{y\}\le C Q/q,\qquad \sum_y s_y\le C(q/Q)r .
+\]
+Choose $L$ so the triples have combined length less than $r/2$. Since $Q/q$ is bounded, each of $[x-2r,x-r]$ and $[x+r,x+2r]$ contains a complementary interval of length at least $cr$. Its midpoint is at distance at least $cr/2$ from the spectrum, including points outside $B(x,2r)$.
+
+Intersect $\Sigma$ with the components of
+$\bigcup_{y\in\Sigma}(y-\eta_0 r_q(y),y+\eta_0 r_q(y))$.
+If any interval in this union covered one of the two midpoints then $|y-x|\le2r+\eta_0 r_q(y)$. Comparison at the larger radius gives $r_q(y)\le C r$ for $\eta_0\le1$. This is impossible with sufficiently small fixed $\eta_0$. Thus
+\begin{equation}\label{contain}
+ B(x,\eta_0 r/2)\cap\Sigma\subset I(x)\subset B(x,2r).
+\end{equation}
+The positive continuous radius has a positive minimum on $\Sigma$, so there are finitely many atoms, compact with disjoint hulls. Equations \eqref{ballslow} and \eqref{tiny} give \eqref{geo}, the latter forcing diameter at least $cr$. By \eqref{rat} and \eqref{contain}, $J$ can be chosen so that each later atom lies inside its earlier one. For every $x$ the earlier atom contains a point $y$ at distance at least $cr$ from $x$. A sufficiently small fixed multiple of the ball at $y$ intersects the spectrum inside that atom and away from the later atom of $x$, enlarging $J$ once more. By \eqref{ballslow} it has at least a fixed fraction of the parent's $\lambda$-mass. This gives $\rho<1$.
+
+For a fixed frequency satisfying \eqref{ui} there are infinitely many primary cuts for $B$ large. A finite word continued by ones has the same property. Even given just one primary cut, raising the primary threshold to $B'$ yields infinitely many by Lemma~\ref{cutlemma}(ii), and the preceding construction applies with the thresholds enlarged. Iterating the contraction proves that $\lambda$ has no atoms. This proves Proposition~\ref{geometry}.
+
+\subsection{Finite endpoint weights}
+\begin{prop}\label{finite}
+For $q=q_n$ at a primary cut and the weights $w_f$ above,
+\[
+ \left|R_n(s)-\log\sum_{P(f)=0}(w_f/q)^s\right|\le C_B,\qquad 0<s<1 .
+\]
+\end{prop}
+\begin{proof}
+Every root has a spectral point within $Ar_q(f)$ by the large-ball estimate, and every spectral point has a nearby root. Take one representative $x_I$ per atom, and join $I$ to $f$ if
+$|x_I-f|\le C_0\min(r_q(x_I),r_q(f))$. By the two proximity assertions, \eqref{contain} and radius comparison, a fixed $C_0$ suffices to give every vertex a neighbor. The incident radii are comparable. For each root the neighboring atoms are contained in a fixed multiple of its ball and have masses at least $c/q$ under $\nu$, so their number is bounded. For each atom, all neighboring roots lie in a fixed disk in coordinates scaled by $r_q(x_I)$. In these coordinates $P$ has modulus $2M$ at $\ii$ and a uniform bound on every fixed disk by \eqref{disk}. Jensen's formula about $\ii$ with radii $C_0+2$ and $2(C_0+2)$ gives a uniform root count. Since $w_f/q\asymp r_q(f)\asymp\diam I$ on edges, \eqref{convert} proves the assertion.
+\end{proof}
+In particular the finite sums of \cite[(1.1)]{Wang} recover the same limiting pressure along primary levels with fixed $B$ whenever the digit law converges under \eqref{ui}.
+
+\subsection{Polynomial localization}
+At an auxiliary level let $x$ be a root or a spectral point and $w=x+\ii r$. Then
+\[
+ R_{q,x}(t)=r\,\frac{P(w)-P(t)}{w-t},\qquad
+ |R_{q,x}(t)|\asymp(1+|t-x|/r)^{-1}\quad(t\in\Sigma).
+\]
+For each primary atom $I$ choose $x_I\in I$, put $F_I=C_0 R_{q,x_I}^2$ with $|F_I|\ge1$ on $I$, and $w_I(t)=1+|t-x_I|/r_q(x_I)$. By \eqref{balls} and summation over dyadic shells, for $T\ge1$,
+\begin{equation}\label{filter}
+ |F_I|^2\le C w_I^{-4},\quad
+ \int_{w_I\ge T}|F_I|^2\dd\nu\le C/(qT^3),\quad
+ \sum_{I:w_I(t)\ge T}|F_I(t)|^2\le C/T^3 .
+\end{equation}
+For the last bound the atoms with $w_I(t)\le T$ number at most $CT$. Indeed, all lie in a $CT$-fold ball about a representative of maximal radius, and each has $\nu$-mass at least $c/q$. Products of two copies of $F_I$ satisfy the same estimates.
+
+There is also a real polynomial $f_I$ of degree at most $Cq$ with $f_I\le\id_I$ on $\Sigma$ and $\int f_I\,d\nu\ge c/q$. Take $Q$ in \eqref{future} with $v=Q/q$ sufficiently large but bounded. Outside $I$ on the spectrum, \eqref{contain} and \eqref{rat} give $|R_{Q,x_I}|^4\le C v^{-4}|F_I|^2$. Set
+\[
+ f_I=c_0\big(|R_{Q,x_I}|^4-C v^{-4}|F_I|^2\big)
+\]
+with $c_0$ small, interpreting absolute squares as products with the coefficientwise conjugate polynomial on the real axis. The integral of the first term inside parentheses is at least $c/Q$ by the large-ball lower bound. The second costs at most $C v^{-4}/q$, as required.
+
+\section{Coupling two atoms of the same spectrum}\label{mix}
+We return to the chain indices of Section~\ref{stat}. Fix two atoms $I,I'\in\cI_a$ and set $m=Q_a$. The aim is a single joint law of $x,y$ with a definite chance of reaching $I'$ from $x$, while keeping the values of \emph{all} deeper polynomials close in the sense of \eqref{conditional} below.
+
+\subsection{Exact averaging on a finite set of modes}
+Choose $D_0$ so that $F_{I'},\phi=|F_{I'}|^2,f_{I'}$ from Appendix~\ref{geom} and their analogues on level $a$ have degree at most $D_0m$. Put $W=(UV)^r(UV^{-1})^t$, where $r,t$ are independent identically distributed integers in $[0,Cm]$ satisfying
+\[
+ \E e(h r\alpha)=0,\qquad 0<|h|\le 4(D_0+1)m,\quad h\in\Z.
+\]
+For existence take $Q\asymp m$ as in \eqref{future} with $Q/m$ sufficiently large. The orbit $j\alpha$, $0\le j<Q$, has mesh at most $3/Q$ by comparison with the convergent grid. For a real trigonometric polynomial $f$ of the indicated degree nonnegative at those points, integration over the successive gaps and the $L^1$ Bernstein inequality give
+\[
+ \int f_-\le(3/Q)\int |f'|\le (Cm/Q)\int |f|,\qquad \int f\ge0 .
+\]
+The derivative estimate also follows by convolution with $2\Pi_{2d}-\Pi_d$ for degree $d$, using the circle Fej\'er kernels. Hence the integral functional belongs to the convex hull of the point evaluations by finite-dimensional separation.
+
+Set $\Phi(X)=\E W^*XW$. Define the joint spectral probability by
+\[
+ \pi(S\times T)=\E\|\id_T(H)W\id_S(H)\|_2^2 .
+\]
+Left and right multiplication by $H$ commute on the trace Hilbert space. Their joint spectral projections applied to $W$ give this formula after averaging, and both marginals are $\nu$. Conjugation of $U^uV^v$ introduces the factor $e(\alpha(r(u-v)-t(u+v)))$. Thus $\Phi$ preserves bandwidth and equals $\tau(\cdot)\id$ on $\mathcal V_{2(D_0+1)m}$. The same holds with $W^*$ in place of $W$. Applying this identity to $f_{I'}\le\id_{I'}\le\phi$ and using \eqref{filter} gives
+\begin{equation}\label{minor}
+ c/m\le\pi(I'\mid x)\le\int\phi(y)\dd\pi(y\mid x)\le C/m,\qquad
+ \pi(I\mid y)\le C/m .
+\end{equation}
+Here and below conditional estimates hold almost everywhere with respect to the corresponding marginal.
+
+For every auxiliary denominator $q$ and fixed $D$ we will use
+\begin{equation}\label{band}
+ \|X\|^2\le C_D q\tau(X^*X)\quad(X\in\mathcal V_{Dq}),\qquad
+ \|X\|\le C_D q\tau(X)\quad(0\le X\in\mathcal V_{Dq}).
+\end{equation}
+Indeed each diagonal in the standard representation is given by a trigonometric polynomial $p(t+j\alpha)$. The phases in $q$ consecutive rows are $c/q$-separated. Integrating over disjoint short arcs gives
+\[
+ \sum_j|p(t+j\alpha)|^2\le Cq\int|p|^2+\int|(|p|^2)'|\le C_Dq\int|p|^2 .
+\]
+Summing over diagonals bounds the squared Hilbert--Schmidt norm of an output block by $C_Dq\tau(X^*X)$. The input intervals have bounded overlap. This proves the first inequality and the second follows by $\tau(X^2)\le\|X\|\tau(X)$.
+
+\subsection{A bound uniform in the spectral weight}
+For a nonnegative bounded Borel function $f$ write $D=f(H)$, $D_x=f(J_x)$, $m_x(I)=\tr(E_I D_x)$ for lattice intervals $I$ only in this subsection. At an auxiliary $q$ put $I^+=I+[-2q,2q]$ and $K_I=(I+q)\cup(I-q)$. For $|I|\le\epsilon q$, \eqref{short}, bandwidth and commutation with $P=\chi_q(J_x)$ imply
+\[
+\begin{aligned}
+ \sqrt{c m_x(I)}
+ &\le\|E_{K_I}P E_I D_x^{1/2}\|_{\rm HS}\\
+ &\le\|E_{K_I}D_x^{1/2}P\|_{\rm HS}
+ +\|E_{K_I}P E_{I^+\setminus I}D_x^{1/2}\|_{\rm HS}
+ \le C\sqrt{m_x(I^+\setminus I)} .
+\end{aligned}
+\]
+Hence $m_x(I)\le\vartheta m_x(I^+)$ with $\vartheta<1$.
+
+For primary $q=q_n$ partition $0,\ldots,q-1$ into $T$ intervals of lengths differing by at most one, $1\le T\le q$. For each,
+\begin{equation}\label{deloc}
+ m_x(I)\le C T^{-c}m_x([-Cq,Cq]).
+\end{equation}
+To prove this for large $T$ let $l=\lfloor c_*\log T\rfloor$, $Bc_*<1/3$. Then $l<n$ by \eqref{marker}. Among the preceding $l$ cuts at least $l/2$ satisfy the auxiliary bounds, all with denominators at least $qT^{-1/3}$. For large $T$ they exceed the initial threshold. Thinning by fixed spacing leaves at least $c\log T$ denominators with successive ratios at least $20/\epsilon$. Starting with the smallest, enlarge the interval at each step as above. The initial length is at most $2q/T$, and each new length is at most five times the denominator just used. Thus the next step is allowed, and the final interval lies in $[-Cq,Cq]$. This gives \eqref{deloc}.
+
+Let $Z$ be a scalar unit multiple of $U^{\pm1}V^{\pm1}$ and $R\ge T$ dyadic, $T\le q/8$. Put $g_R(v)=\sum_l (b_R)_l e(lv)$ with the tail sequence of \eqref{tails}. We also use $g_R(Z)$ by substituting $Z$ for $e(v)$. There are no endpoint coefficients, so Parseval, \eqref{tails} and the variation bound give
+\[
+ \sum_I\sup_{j\in I}|g_R(v+j\beta)|^2
+ \le C(T/q)\sum_{j=0}^{q-1}|g_R(v+j\beta)|^2+2\sum_I\osc_I^2\le C .
+\]
+Here $\osc_I$ is the oscillation on the lattice interval. The same bound holds for $\alpha$ in place of $\beta$. Indeed, the circle kernel $2\Pi_{2q}-\Pi_q$ reproduces degree $q$ and is bounded in modulus by $Cq(1+q\|t\|_\T)^{-2}$. Since $j|\alpha-\beta|\le1/q$, Cauchy--Schwarz gives
+\[
+ |g_R(v+j\alpha)|^2\le C\int_0^1\frac{q |g_R(v+t+j\beta)|^2}{(1+q\|t\|_\T)^2}\dd t .
+\]
+Enlarging each interval by $C_0 q/T$ on both sides costs bounded overlap, using a translated $v$ for the wraparound. For $Z=UV^{-1}$ the diagonal entries in the sine representation are $e(x-1/2+j\alpha)$. Apply \eqref{deloc} on each interval, sum the squared suprema just bounded and average in phase, dividing by $q$. This gives
+\begin{equation}\label{single}
+ \tau\left(D\max_{|h|\le C_0 q/T,\ h\in\Z}|g_R(e(h\alpha)Z)|^2\right)
+ \le C_{C_0}T^{-c}\tau D .
+\end{equation}
+Indeed the phase average of $m_x([-Cq,Cq])$ is $O(q)\tau D$. The phase trace formula extends from continuous to bounded Borel spectral functions by the monotone class theorem. The maximum is in one commutative algebra. Inversion of the diagonal unitary and the trace preserving symmetry $(U,V)\mapsto(V^{-1},U)$ fixing $H$ give all other directions.
+
+\subsection{Conditional comparison at every later level}
+For $j>a$, $q=Q_j$, $L=q/m$, $A=F_{I'}(H)$, we claim that for some $c_0>0$,
+\begin{equation}\label{conditional}
+ \int\phi(y)|P_j(x)-P_j(y)|^2\dd\pi(y\mid x)
+ \le C m^{-1} e^{-c_0(j-a)} .
+\end{equation}
+Define $\mathcal N(B_W)^2=\E\|B_W D^{1/2}\|_2^2$ and $N_0=\|A\|_2\sqrt{\tau D}$. The finite average gives
+\[
+ \mathcal N(AWX)^2=\|A\|_2^2\tau(DX^*X),\qquad
+ \mathcal N(AXW)\le C(1+L)^2 N_0\|X\|\quad(X\in\mathcal V_q).
+\]
+For the second assertion, if the support of $X$ lies in a box of half-width $m$ around any center, its center cancels in $X^*A^*AX$ and $\Phi(X^*A^*AX)=\|AX\|_2^2\id$. For a general $X$ use the partition of unity $(1-|u/m-k|)_+$, $k\in\Z$, in each index. Each multiplier is contractive since it is an average of the gauge rotations against a Fej\'er kernel times a character. There are $O((1+L)^2)$ boxes.
+
+Choose dyadic $T\asymp\sqrt L$ for large $L$. With $R\ge T$, $X=Yg_R(Z)$ and $Y$ a Weyl unitary, we have, decreasing $c$ if needed,
+\begin{equation}\label{onecolumn}
+ \mathcal N(AWX)+\mathcal N(AXW)\le C T^{-c}N_0 .
+\end{equation}
+The first term follows from \eqref{single}. Write $X=g_R(Z')Y$, with $Z'$ differing by a scalar phase. Since $Y$ commutes with $W$ up to a scalar,
+\[
+ \mathcal N(AXW)^2=\tau(DY^*\Phi(g_R(Z')^* A^*A g_R(Z'))Y).
+\]
+Suppose $Z'$ is along $UV^{-1}$. The $t$-translations commute with $g_R(Z')$. Averaging in $t$ removes each mode of $A^*A$ with $u+v\ne0$. For fixed $r$ let $B_r$ be the average of $W^*A^*AW$ in $t$, and let $p_r$ be the mass of $r$ under the chosen translation law. Each $B_r$ is positive and belongs to the algebra generated by $Z'$. Since $W^*Z'W=e(2r\alpha)Z'$, we have
+\[
+\begin{aligned}
+ \Phi(g_R(Z')^*A^*Ag_R(Z'))
+ &=\sum_r p_r B_r\,|g_R(e(2r\alpha)Z')|^2\\
+ &\le \max_{|h|\le Cm}|g_R(e(h\alpha)Z')|^2\sum_r p_r B_r\\
+ &=\|A\|_2^2\max_{|h|\le Cm}|g_R(e(h\alpha)Z')|^2 .
+\end{aligned}
+\]
+Here the maxima are over integers and the last equality uses $\Phi(A^*A)=\|A\|_2^2\id$. Conjugation by $Y$ changes only the phase. Apply \eqref{single} with $m\le Cq/T$. Inversion changes the sign of the phase shift, and the other direction interchanges the averages.
+
+Take dyadic $S\asymp L^{8/\eta}$, with $\eta$ from \eqref{disc}. Set $u=a_S-a_T=b_T-b_S$ and abbreviate $X_q$ by $X$. Then
+\[
+\begin{aligned}
+ P_j(H)&=X(a_T,a_T)+X(a_T,u)+X(u,a_S)\\
+ &\quad+X(a_S,b_S)+X(b_S,a_S)+X(b_S,b_S).
+\end{aligned}
+\]
+The last term has norm $O(L^{-4})$ by \eqref{tails}, at a cost $O((1+L)^2)$ in the preceding box estimate. For the middle four terms fix the index in $a_T$ or $a_S$. The remaining sum is a single term in \eqref{onecolumn} or a difference of two such terms, with total coefficient cost $C\log(2L)$. In the first term $|pl|_q,|pk|_q\le2T$. Conjugation involves $(q-2l)\alpha$ and $(q-2k)\alpha$, each within $CT/q$ of an integer. Since $|r|,|t|\le Cm$, the commutation error costs at most $C(T/L)\log^2(2L)$ times $N_0$. For bounded $L$ the box estimate suffices. Consequently
+\[
+ \E\|A[P_j(H),W]D^{1/2}\|_2^2\le C L^{-c}\|A\|_2^2\tau D .
+\]
+The left side equals $\int f(x)\phi(y)|P_j(x)-P_j(y)|^2\,d\pi(x,y)$ by the joint spectral formula. Since $\|A\|_2^2\le C/m$, $L\ge c e^{c(j-a)}$ and $f$ is arbitrary, this proves \eqref{conditional}.
+
+\section{From polynomial values to conditional sums}\label{transfer}
+We prove Lemma~\ref{criterion}. Keep $m=Q_a$ and the coupling of Appendix~\ref{mix}. The crucial point is the direction of the comparison. It suffices to exclude, conditionally on the source, target pieces that shrink too fast. No regularity test is imposed on the target. Let $c_0$ be the exponent in \eqref{conditional}, and take $c_1>0$ with $d_i/d_j\le C e^{-c_1(i-j)}$ for $i\ge j$ by \eqref{rat}. In this appendix $\eta$ denotes a new, small slope parameter.
+
+\subsection{One step}
+For some $\sigma>0$, every $0<\xi<1$ and all sufficiently small $\eta>0$, let $j=a+l$ and $\xi l\le i-j\le l$. For $\nu$-almost every $x$ with
+\begin{equation}\label{normal}
+ d_j(x)|P_j'(x)|\ge e^{-\eta l},\qquad d_i(x)/d_j(x)\ge e^{-\sigma l}
+\end{equation}
+we claim that
+\begin{equation}\label{oneway}
+ \pi\left\{y\in I':\frac{d_i(y)}{d_j(y)}<e^{-4\eta l}\frac{d_i(x)}{d_j(x)}
+ \,\middle|\,x\right\}\le\frac{C_{\xi,\eta}}{ml}.
+\end{equation}
+Take $\sigma<c_0/16$, $\eta<\min(\sigma/4,c_1\xi/8)$. It suffices to treat large $l$. In each level-$i$ atom $D$ containing such points choose one of them, $x_*$. Put $r=d_i(x_*)$, $d=d_j(x_*)$. Throughout $D$, $d_i/d_j\asymp r/d$ by nesting and \eqref{geo}. Collect in $\mathcal B$ all level-$i$ target atoms $B$ with a point $y_*$ at which $d_i(y_*)/d_j(y_*)\le e^{-3\eta l}r/d$. For large $l$ these cover all targets counted in \eqref{oneway} for sources in $D$.
+
+Use two copies $F_D^{(0)},F_D^{(1)}$ of the polynomial in \eqref{filter} and in this argument denote their product by $F_D$. Set
+\[
+ T_B=F_D(H)^*\Phi\big((\phi |F_B|^2)(H)\big)F_D(H),\quad
+ T=\sum_{B\in\mathcal B}T_B.
+\]
+Let $T_B^{(0)}$ use only the first copy. All are positive elements of $\mathcal V_{C Q_i}$. By \eqref{filter} and \eqref{minor},
+\[
+ \sum_B\tau(T_B^{(0)})+\tau(T)
+ \le C\int |F_D^{(0)}(u)|^2\int\phi(v)\,d\pi(v\mid u)\,d\nu(u)
+ \le C/(m Q_i).
+\]
+We need the extra factor $1/l$ for $\tau(T)$.
+
+In the joint integral discard terms with $w_D(u)>l$ or $w_B(v)>l$. The integral and the pointwise sum in \eqref{filter} bound their cost by $C/(l^3m Q_i)$. On $|P_j(u)-P_j(v)|>e^{-4\sigma l}$, \eqref{conditional} costs at most $C e^{-(c_0-8\sigma)l}/(m Q_i)$. The remaining pairs satisfy
+\[
+\begin{aligned}
+ |u-x_*|&\le C l r,\qquad |v-y_*|\le C l d_i(y_*),\\
+ |P_j(u)-P_j(y_*)|&\le e^{-4\sigma l}+C l e^{-3\eta l} r/d ,
+\end{aligned}
+\]
+using \eqref{disk} on the target since $l d_i(y_*)/d_j(y_*)$ is small. Let $S_B$ be the spectral points $u$ satisfying the two bounds involving $u$. On the entire source interval the derivative $P_j'$ has constant sign and modulus at least $e^{-\eta l}/(2d)$ by the second derivative bound $C/d^2$ and $lr/d\le Cl e^{-c_1\xi l}$. Thus by \eqref{normal},
+\[
+ \diam S_B\le C e^{\eta l}d(e^{-4\sigma l}+C l e^{-3\eta l}r/d)
+ \le C r e^{-\eta l}.
+\]
+For nonempty $S_B$ let $R_B=\inf_{u\in S_B}w_D(u)$. At a near minimizer $u_0$, \eqref{disk} centered at $x_D$ gives $Q_i g(u_0+\ii C R_B r)\le C'R_B$. Since $g(u_0)=0$ and the difference of log kernels on $S_B$ is at least $c_\eta l$, this yields $Q_i\nu(S_B)\le C_\eta R_B/l$. On $S_B$ the second copy contributes $|F_D^{(1)}|^2\le C R_B^{-4}$. Therefore the remaining integral is bounded by
+\[
+\begin{aligned}
+ \sum_B C R_B^{-4}\tau(\id_{S_B}(H)T_B^{(0)})
+ &\le C\sum_B R_B^{-4}\nu(S_B)\|T_B^{(0)}\|\\
+ &\le C\sum_B R_B^{-4} Q_i\nu(S_B)\tau(T_B^{(0)})\\
+ &\le C_\eta/(l m Q_i),
+\end{aligned}
+\]
+where \eqref{band} acts on $T_B^{(0)}$ alone. Apply \eqref{band} once more to $T$ to get $\|T\|\le C_{\xi,\eta}/(lm)$. For any Borel $S\subset D$ the lower bounds on the localizing polynomials give
+\[
+ \pi\big(S\times(I'\cap\textstyle\bigcup_{B\in\mathcal B}B)\big)
+ \le\tau(\id_S(H)T)\le\|T\|\nu(S).
+\]
+This proves \eqref{oneway}.
+
+\subsection{Exceptional source paths}
+Let $I$ attain $U_{a,b}$. Assign a terminal atom $B\subset I$ probability
+$w(B)=e^{-U_{a,b}}(\lambda(B)/\lambda(I))^s$. For $j=a+l$, $l\ge l_0$ and $j\le k\le\min(b,j+3\theta l)$ select descendants at $k$ within every $j$-atom. If their conditional $s$-sum in each such atom is at most $W$, the total probability of paths through them is bounded by
+\begin{equation}\label{exclude}
+ W\exp(U_{a,j}+U_{k,b}-U_{a,b})\le W e^{\delta l-U_{j,k}} .
+\end{equation}
+Indeed the partial sums up to $j$ and after $k$ cost at most $e^{U_{a,j}}$ and $e^{U_{k,b}}$, and \eqref{conditions} bounds the defect. For descendants containing any point with $d_k/d_j<e^{-\sigma l}$, their count and \eqref{geo} give
+\[
+ W\le C e^{A_{j,k}}(e^{A_{j,k}-\sigma l})^s .
+\]
+
+We next bound the cost of small slopes. In each $j$-atom $J'$ the points with $d_j(x)|P_j'(x)|<e^{-\eta l}$ are covered by boundedly many intervals of lengths at most $Ce^{-b_0\eta l}d_j(x_{J'})$ for some $b_0>0$. In fact the normalized functions $f(z)=P_j(x_{J'}+d_j(x_{J'})z)$ form a normal family by \eqref{disk}. Every limit is nonconstant since $|f(\ii)|=2M$, $|f(0)|\le M/2$. On a fixed real interval containing the normalized atom, compactness gives
+\[
+ \inf_{f,z}\ \max_{1\le k'\le k_0}|f^{(k')}(z)|\ge c>0,
+\]
+since otherwise all positive derivatives vanish at a limit point for a limit function. By the next derivative bounds, split into a bounded number of intervals where one such order has modulus at least $c/2$. When $k'>1$, a divided difference of $f'$ on $k'$ small-value points separated by $h$ gives $c/2\le C e^{-\eta l}h^{1-k'}$. A maximal separated set gives the cover with $b_0=1/\max(1,k_0-1)$. For $k'=1$ there are no small-value points for large $l$.
+
+Take $k=j+\lfloor\gamma l\rfloor\le b$, $\gamma<\theta/2$. Among the descendants hitting those intervals only boundedly many can have diameter at least the indicated length bound, by disjointness of the hulls. Each contributes at most one. The rest contribute at most $C\exp((1+s)A_{j,k}-s b_0\eta l)$. Thus we can ensure $W\le C$ and gain $U_{j,k}\ge c_s\lfloor\gamma l\rfloor$ in \eqref{exclude}.
+
+More precisely, choose $\theta<1/8$ with $3(1+s)D\theta<s\sigma/8$, then $\xi=\theta$ and $\eta$ small enough for \eqref{oneway} and $4s\eta/\theta<\eps$. Choose $0<\gamma<\theta/2$ with $(1+s)D\gamma<s b_0\eta/8$, and $(1+s)\zeta<\min(s\sigma,s b_0\eta)/8$. Finally require $\delta<\min(s\sigma,c_s\gamma)/4$. Substitution of $A_{j,k}\le D(k-j)+\zeta l$ in the two estimates for $W$ gives exceptional probability at most $Ce^{-cl}$ in both cases.
+
+\subsection{Multiplying contractions}
+Starting from $b-a$, replace $l$ by $\lfloor l/(1+2\theta)\rfloor$ until reaching the first value at most $2l_0$. In increasing order the values are $l_0\le t_0<\cdots<t_v=b-a$. Increasing $l_*$ if necessary gives
+\[
+ t_0\le2l_0,\quad \theta t_j\le t_{j+1}-t_j\le3\theta t_j,\quad
+ \sum_{j<v}t_j\le(b-a)/\theta,\quad
+ \sum_{j<v}t_j^{-1}\le(1+\theta)/(\theta l_0).
+\]
+For each step from $a+t_j$ to $a+t_{j+1}$ test fast contraction at its endpoint and small slope using the shorter descendant level above. The latter is available since $\gamma<\theta/2$. Discard all terminal atoms on exceptional paths. The loss is at most $C\sum_{j<v}e^{-ct_j}<1/2$ for large $l_*$. The union $X\subset I$ of retained atoms satisfies \eqref{normal} at every step.
+
+Let $I'$ attain $V_{a,b}$. Increase $l_*$ so that $C_{\xi,\eta}\sum_{j<v}t_j^{-1}<c/2$, where $c$ is the lower bound constant in \eqref{minor}. For almost every $x\in X$ a conditional mass at least $c/(2m)$ of $y\in I'$ then satisfies all the contraction bounds simultaneously, by \eqref{oneway}. In the initial segment the denominator ratio is at most $e^K$ by hypothesis, so \eqref{rat} gives a positive lower bound there. Multiplying and using \eqref{geo} at the endpoints, with $p(x)=\lambda(I_b(x))/\lambda(I_a(x))$, gives
+\[
+ p(x)^s\le C(K)e^{4s\eta(b-a)/\theta}p(y)^s .
+\]
+Let $E\subset X\times I'$ consist of the pairs satisfying all the contraction bounds. By \eqref{minor} and the conditional lower bound on $X$,
+\[
+\begin{aligned}
+ \frac{c}{2m}\int_X p(x)^s\,d\nu(x)
+ &\le\int_E p(x)^s\,d\pi(x,y)\\
+ &\le C(K)e^{\eps(b-a)}
+       \int_{I'}p(y)^s\pi(I\mid y)\,d\nu(y)\\
+ &\le \frac{C'(K)}{m}e^{\eps(b-a)}
+       \int_{I'}p(y)^s\,d\nu(y).
+\end{aligned}
+\]
+Cancelling $1/m$ and using $\nu(B)\asymp1/Q_b$ on terminal atoms gives, with a possibly smaller $c$,
+\[
+\begin{aligned}
+ \frac{c e^{U_{a,b}}}{2Q_b}
+ &\le\int_X p(x)^s\,d\nu(x)
+ \le C(K)e^{\eps(b-a)}\int_{I'}p(y)^s\,d\nu(y)\\
+ &\le\frac{C'(K)e^{\eps(b-a)+V_{a,b}}}{Q_b}.
+\end{aligned}
+\]
+The first inequality uses $w(X)\ge1/2$ and the fact that $X$ is a union of complete terminal atoms. Taking logarithms proves Lemma~\ref{criterion}.
+
+\section{Locality of a fixed increment}\label{locproof}
+We prove Lemma~\ref{locality} in the original continued fraction indices. The random variables whose laws we need are ratios of radii. The Weyl expansion gives joint limits of polynomial \emph{values}. We show how to recover the radii by taking differences after a small gauge rotation.
+
+\subsection{A common family of indices}
+From any subsequence of the pairs in Lemma~\ref{locality} extract a further one on which the strings viewed from the initial cuts converge coordinatewise to the same two-sided string. This is possible since \eqref{marker} bounds each fixed digit relative to the origin. Interleave the two sequences. The limiting cuts $0,h$ still satisfy the primary bounds. Let $\mathcal J$ be the offsets satisfying the auxiliary bounds for this limit string. By Lemma~\ref{cutlemma} it is unbounded in both directions. Every fixed $i\in\mathcal J$ eventually satisfies the auxiliary bounds in the actual sequences. Windows of length $m\ge|i|$ have sum at most $B(m+2|i|)$ by the origin condition, and the shorter windows stabilize. This keeps the constants uniform as we choose further fixed offsets.
+
+At the origin $n$ put $q=q_n$, $r=q_{n-1}$, $p=p_n$, $s_0=p_{n-1}$, $\sigma=r/q$ and $t=[0;a_{n+1},\ldots]$. We may arrange $pr-qs_0=1$. If the sign is negative, replace $\alpha,p,s_0$ by $1-\alpha,q-p,r-s_0$ and use reflected numerators at all the nearby indices. The identifying map replaces $V$ by $V^*$ and preserves $U,H$ and the rotation below. The polynomials $\chi_d$ depend only on the squared bonds, unchanged by reflection. The denominators and local recurrences are unchanged with this convention. Indeed the two coefficients in \eqref{identity} acquire the signs $(-1)^{l(d-l)}$ and $(-1)^{k(d-k)}$, while the reflected $W_{u,v}$ becomes $(-1)^{uv}W_{u,-v}$. For $u=d-l-k$ and $v=k-l$ we have
+\[
+ l(d-l)+k(d-k)+uv=2k(d-k)\equiv0\pmod2 .
+\]
+Thus the reflected expansion agrees with the original one after interchanging $l$ and $k$.
+
+\subsection{Joint moments}
+Let $\theta_u(U)=e^{\ii u}U$, $\theta_u(V)=V$. We claim that all joint star moments of any fixed finite list of
+\begin{equation}\label{markers}
+ \theta_{\xi/d}(\chi_d(H)),\qquad U^d,\qquad d=q_{n+j}
+\end{equation}
+with $j\in\mathcal J$, $\xi\in\R$ have a limit along the interleaved sequence. We can allow convergent parameters $\xi$ by the operator Bernstein inequality applied to \eqref{identity}.
+
+\head{The coefficients}
+Write $d'=q_{n+j-1}$, $P=p_{n+j}$, $P'=p_{n+j-1}$ (using the reflected numerators if needed), $\epsilon=Pd'-P'd=(-1)^j$, $\sigma_d=d'/d$ and $t_d=[0;a_{n+j+1},\ldots]$. Index $0<l<d$ by $-d/2<b\le d/2$, $b\ne0$, via
+\[
+ a_b=-\lfloor b\sigma_d\rfloor,\quad l=a_b d+b d',\quad Y_l=a_b P+bP',\quad
+ \delta=d\alpha-P .
+\]
+Then $l/d=\{b\sigma_d\}$, $Pl\equiv\epsilon b\bmod d$, and
+\[
+ d(l\alpha-Y_l)=\epsilon\frac{b-a_b t_d}{1+\sigma_dt_d},\qquad
+ d\delta=-\epsilon\frac{t_d}{1+\sigma_dt_d}.
+\]
+Define $\Gamma_l=(-1)^{1+(P+1)l-Y_l}\gamma_{d,l}$, using $Y_0=0$, $Y_d=P$ at the endpoints. Thus $\Gamma_0=-1$, $\Gamma_d=1$. For the interior coefficients,
+\[
+ \Gamma_l=\frac{\sin(\pi\delta)}{\sin(\pi(l\alpha-Y_l))}
+ \prod_{i=1}^{l-1}\frac{\sin(\pi(i\alpha-\delta))}{\sin(\pi i\alpha)} .
+\]
+For fixed $b$, the limits of $\sigma_d,t_d$ are irrational, so the floor stabilizes. Label each $i$ in the product in the same way by $b'$. Its log ratio is
+\[
+ -\pi\delta\cot(\pi\epsilon b'/d)+O(|b'|^{-2}).
+\]
+Both sines have the same sign by the separation argument of \eqref{coeff}. The symmetric tail $|b'|>T$ over the prefix $i<l$ is $O(T^{-\eta})$ by \eqref{cot}. For fixed indices the condition $\{b'\sigma_d\}<\{b\sigma_d\}$ stabilizes, with equality for $b'=b$ always excluded. The preceding exact identities give the individual limits since $\epsilon$ cancels from each sine ratio. This proves convergence of the adjusted coefficients.
+
+\head{Parity and the trace}
+Write $X_v=qv_1+rv_2$, $Y_v=pv_1+s_0v_2$ for $v\in\Z^2$. The pairs $(d,P),(d',P')$ correspond to integer vectors $D,D'$ eventually fixed by the finite recurrences. Represent $l$ by $L=a_bD+bD'$ or the endpoint vectors $0,D$, and represent $k$ by $K$ in the same way. For $v=D-L-K$, $w=K-L$, the coefficient of $U^{X_v}V^{X_w}$ in \eqref{identity} is
+\begin{equation}\label{parity}
+ \Gamma_l\Gamma_k\,(-1)^{\id_{\{w\notin(2\Z)^2\}}}
+ \exp\left(-\pi\ii\frac{(v_2-v_1t)(w_1+\sigma w_2)}{1+\sigma t}\right).
+\end{equation}
+Indeed $\alpha X_v-Y_v=(v_2-v_1t)/(q+rt)$. As $Y_v\equiv P-Y_w\bmod2$, the total sign exponent modulo two is
+\[
+ (P+1)X_w+Y_w+Y_vX_w\equiv X_w+Y_w+X_wY_w .
+\]
+The transformation $(X,Y)$ is invertible modulo two, proving the parity factor. The rotation adds $\exp(\ii\xi X_v/d)$. Reordering a product adds phases $\exp(-2\pi\ii\alpha X_{v'}X_w)$, where the integer $Y_{v'}X_w$ drops out.
+
+Keep the endpoints and $|b|\le T$ in both indices. By \eqref{coeff} and Weyl orthogonality the error in trace Hilbert space norm $\|\cdot\|_2$ is $O(T^{-1/2})$ and the truncated operator norm is $O(\log^2(2T))$. For a product of $m$ factors, telescoping inside the trace bounds the error by $C_m T^{-1/2}\log^{2(m-1)}(2T)$, which tends to zero. With $T$ fixed only terms for which both total vectors vanish eventually contribute to the trace, since $\sigma$ has irrational limit and $|X_v|\to\infty$ for each fixed nonzero vector. This proves the joint moment assertion.
+
+\subsection{Small rotations rarely move energy by a full radius}
+On the trace Hilbert space let $H$ act on the left and $H'=\theta_{\xi/Q}H$ on the right, where $Q=q_{n+l}$ and $l\in\mathcal J$ is a distant positive offset. Let $\pi_\xi$ be their joint spectral law at the vector $\id$. For kernels applied to that vector we have
+\[
+ [a(x)b(y)]_\xi=a(H)b(H'),\qquad
+ \|[f]_\xi\|_2^2=\int|f(x,y)|^2\dd\pi_\xi .
+\]
+Both marginals are $\nu$. For a fixed auxiliary offset $i\in\mathcal J$ let $d=q_{n+i}$, $r(x)=r_d(x)$. For any fixed $\delta>0$ we claim
+\begin{equation}\label{nojump}
+ \pi_\xi\{|x-y|\ge\delta r(x)\}\le C_\delta |\xi|^2(d/Q)^2 .
+\end{equation}
+For each root $f$ of $\chi_d$ put $r_f=r(f)$, $z=f+\ii r_f$ and $a_f(X)=r_f/(z-X)$. Summing \eqref{balls} over shells gives $\|a_f(H)\|_2\le C/\sqrt d$. The polynomial $A_f=(\chi_d(z)-\chi_d)a_f$ has degree less than $d$ and $\|A_f(H)\|_2\le C/\sqrt d$. With $\partial$ the derivation of $\theta$ at zero, Weyl support and Bernstein's inequality give
+\[
+ \|\partial A_f(H)\|_2\le d\|A_f(H)\|_2,\qquad
+ \|\partial\chi_d(H)\|\le C d .
+\]
+Since $|\chi_d(z)|=2M$ and $\|\chi_d(H)\|<M/2$,
+\[
+\begin{aligned}
+ \partial a_f(H)
+ &=\big(\chi_d(z)-\chi_d(H)\big)^{-1}
+   \big((\partial\chi_d(H))a_f(H)+\partial A_f(H)\big),\\
+ \|\partial a_f(H)\|_2
+ &\le C\big(d\|a_f(H)\|_2+d\|A_f(H)\|_2\big)\le C\sqrt d .
+\end{aligned}
+\]
+If $|x-f|\le Cr(x)$ and $|x-y|\ge\delta r(x)$, then
+\[
+ |a_f(x)-a_f(y)|=\frac{r_f|x-y|}{|z-x|\,|z-y|}
+\]
+is at least $c_\delta$ by the comparability of $r(x)$ and $r_f$ and the triangle inequality. Every $x$ has such a nearby root. Consequently
+\[
+ c_\delta^2\pi_\xi\{|x-y|\ge\delta r(x)\}
+ \le\sum_f\|a_f(H)-\theta_{\xi/Q}a_f(H)\|_2^2
+ \le |\xi/Q|^2\sum_f\|\partial a_f(H)\|_2^2\le C|\xi|^2d^2/Q^2 .
+\]
+This proves \eqref{nojump} without any product of lower bounds on successive radii.
+
+We also need
+\begin{equation}\label{badslope}
+ \nu\{x:r(x)|\chi_d'(x)|\le u\}\le C/\log(1/u)\quad(0<u<1/2).
+\end{equation}
+The functions $\chi_d(x+r(x)z)$ have compact closure in the compact-open topology and each limit is nonconstant by \eqref{disk} and the values at $0,\ii$. For each limit take a small circle around zero free of zeros of its derivative on the boundary. Nearby derivatives have fixed zero count inside, and division by the monic polynomial of these zeros leaves a uniform positive lower bound by the minimum modulus principle. A finite cover of the compact closure shows that if the derivative at zero has modulus at most $u$ sufficiently small, then a derivative zero lies within $Cu^c$. Indeed with at most $m$ zeros, a product of their distances at most $Cu$ has a factor at most $(Cu)^{1/m}$. The critical points are real by interlacing. Group the original points $x$ by one such critical point. In each group take a center $x_*$ with radius at least half the supremum. A ball of radius $Cu^c r(x_*)$ covers the group. Apply \eqref{tiny} to at most $d-1$ groups to obtain \eqref{badslope}. Enlarge the constant for the remaining $u$.
+
+\subsection{Relative derivatives from differences}
+Call a uniformly bounded sequence of operators approximable if, for every $\epsilon>0$, there is a noncommutative star polynomial in finitely many of the operators \eqref{markers} with $\limsup$ error less than $\epsilon$ in $\|\cdot\|_2$. The polynomial and the list may depend on $\epsilon$ and are fixed along the interleaved sequence. For self-adjoint sequences, symmetrize the approximation, clip its spectrum to a fixed bound and approximate the clipping function uniformly by polynomials on the bounded range of the approximant. Clipping contracts the distance to the target in $\|\cdot\|_2$ by the joint left and right spectral law and the scalar Lipschitz inequality. Splitting into real and imaginary parts gives uniformly bounded approximants also in the general case. It follows by telescoping that this class is closed under sums, products, adjoints and uniformly bounded approximation in the indicated norm. Applying $\theta_{\xi/Q}$ preserves it, since each parameter changes by a convergent $\xi d/Q$, and $U^d$ just acquires a convergent phase. Any finite list of approximable bounded spectral functions thus has a limiting joint law by the moment assertion.
+
+\head{Extracting the extreme displacement}
+For every $\epsilon>0$ there are finitely many angles $\xi$ and probability weights $w_\xi$ such that, for each fixed positive $l\in\mathcal J$, with $Q=q_{n+l}$ and $B_*=\chi_Q$,
+\begin{equation}\label{average}
+ \left\|\sum_\xi w_\xi e^{-\ii\xi}
+   (\theta_{\xi/Q}(B_*(H))-B_*(H))U^{-Q}-1\right\|_2<\epsilon
+\end{equation}
+for all sufficiently large $n$. The threshold for $n$ may depend on $l$. Indeed, average first on $[0,2\pi T]$ for integer $T$. For the $(j,k)$ term in \eqref{identity}, before multiplication by $U^{-Q}$ the averaged scalar is the mean of
+$e^{-\ii(j+k)\xi/Q}-e^{-\ii\xi}$. The $(0,0)$ term leaves $U^Q$. Keep the endpoints and $|b|\le M_0$ as before, at cost $O(M_0^{-1/2})$ in $\|\cdot\|_2$. Each retained nonzero index is at least $c_{M_0}Q$ by \eqref{disc}. Hence every other retained scalar is at most $C/(Tc_{M_0})$ in modulus. First choose $M_0$, then $T$. The uniform derivative bound from Bernstein's inequality permits discretization with a fixed mesh.
+
+\head{Taking a derivative}
+For two polynomials $C,F$ at fixed auxiliary offsets, let $r$ be the radius of $C$ and write $D_C=(C')^{-1}d/dx$, $f_k=D_C^k F$. Values at the finitely many poles can be assigned arbitrarily. We claim for each $k\ge0$ that the laws of $f_k$ under $\nu$ are tight and $(\psi\circ f_k)(H)$ is approximable for every bounded continuous $\psi$.
+
+On $r(x)|C'(x)|\ge u$, the denominator ratio of the two levels is bounded above and below for these fixed offsets. By \eqref{rat} and \eqref{disk} the rescaled derivative of $C$ is bounded away from zero on a small normalized disk and each fixed derivative of both functions is bounded there. This gives tightness by \eqref{badslope}. Taylor's formula for $k\ge1$ and $0<|x-y|\le\delta_u r(x)$ gives
+\begin{equation}\label{quotient}
+\begin{aligned}
+ |C(y)-C(x)|&\ge u|x-y|/(2r(x)),\\
+ \left|\frac{f_{k-1}(y)-f_{k-1}(x)}{C(y)-C(x)}-f_k(x)\right|
+ &\le C_{u,k}|x-y|/r(x).
+\end{aligned}
+\end{equation}
+The case $k=0$ follows by polynomial approximation. For the induction multiply the sum before subtracting $1$ in \eqref{average} on the left by $\psi(f_k(H))$. Apart from its scalar coefficient each term becomes
+\[
+ [\,\psi(f_k(x))(B_*(y)-B_*(x))\,]_\xi U^{-Q}.
+\]
+Fix the angles and weights in \eqref{average} for the prescribed accuracy. Write $d=\deg C$ here. For $0<\delta\le\delta_u$ the set
+\[
+ E=\{(x,y): r(x)|C'(x)|\ge u,\ |x-y|\le\delta r(x)\}
+\]
+satisfies, by \eqref{badslope} and \eqref{nojump},
+\[
+ \pi_\xi(E^c)\le \frac{C_1}{\log(1/u)}+C_\delta|\xi|^2(d/Q)^2 .
+\]
+Choose $u$ small, then $\delta$ small enough that \eqref{quotient} and uniform continuity of $\psi$ on the bounded good range give the desired accuracy on $E$ off the diagonal. Fix $l$ sufficiently large for the second term to be small at all the chosen angles. The diagonal contributes zero. Right multiplication by $U^{-Q}$ preserves $\|\cdot\|_2$.
+
+Now fix $0<\gamma<1$. On $|B_*(y)-B_*(x)|\le\gamma$ the error in the kernel from any replacement of the argument of $\psi$ is at most $2\|\psi\|_\infty\gamma$. On the rest of $E$, Cauchy's estimate on the disk in \eqref{disk}, followed by \eqref{rat} and \eqref{quotient}, gives
+\[
+ |x-y|\ge c\gamma r_Q(x)\ge c_l\gamma r(x),\qquad
+ |C(y)-C(x)|\ge c_l u\gamma/2 .
+\]
+The lower bound is positive for this fixed $l$. In the difference quotient replace the reciprocal by a continuous bounded function agreeing with it for $|C(y)-C(x)|\ge c_lu\gamma/2$. Clip both values of $f_{k-1}$ to an interval containing their range on $E$. The error in $\|\cdot\|_2$ from $E^c$ is at most
+\[
+ 4\|\psi\|_\infty\|B_*\|_\Sigma\,\pi_\xi(E^c)^{1/2}.
+\]
+The modified kernel is a continuous function of bounded variables. Uniform polynomial approximation gives finite sums of $a(x)b(y)$, each representing $a(H)\theta_{\xi/Q}(b(H))$. The induction hypothesis and closure under rotation, products and bounded approximation give the assertion.
+
+\subsection{Returning to energy and recovering the two radii}
+Take $A=P_n$, $F=A$ or $P_{n+h}$, and $C=P_{n-K}$, with $-K\in\mathcal J$. Write $d=d_n(x)$ and $e_*=d_{n-K}(x)$. On $d|A'|,e_*|C'|\ge u$ and for fixed $k\ge1$,
+\[
+ \frac{D_C^k F}{(D_C A)^k}=\frac{F^{(k)}}{(A')^k}+O_{u,k,h}(d/e_*).
+\]
+Indeed, put $c(z)=(C(x+dz)-C(x))/(dC'(x))$. We have $c'(0)=1$ and $c^{(j)}(0)=O_{u,j}((d/e_*)^{j-1})$ for $j\ge2$. Differentiating $c(c^{-1}(v))=v$ gives the same bounds for the higher derivatives of the local inverse at zero. Since $C(x+d c^{-1}(v))=C(x)+dC'(x)v$,
+\[
+ \left.\frac{d^k}{dv^k}F(x+d c^{-1}(v))\right|_{v=0}
+ =(dC'(x))^k D_C^k F(x).
+\]
+After division by $(dA'(x))^k$, the leading term on the left is $F^{(k)}(x)/(A'(x))^k$. Every other term contains a higher derivative of $c^{-1}$, giving the claimed error by \eqref{disk} and \eqref{rat}.
+
+By \eqref{badslope} the exceptional set has $\nu$-mass at most $C_1/\log(1/u)$ uniformly in $K$. On its complement,
+\[
+ \left|\frac{F^{(k)}(x)}{(A'(x))^k}\right|\le C_{k,h}u^{-k},\qquad
+ |D_C A(x)|\ge c_1u\,e_*/d,\qquad
+ d/e_*\le C_2\,q_{n-K}/q_n .
+\]
+The first bound gives tightness. For a bounded continuous test function choose $u$ first, then a fixed large $K$ with $-K\in\mathcal J$. Uniform continuity on the indicated bounded range, enlarged by one, controls the error since $q_{n-K}/q_n\le 2^{-(K-1)/2}$. For this $K$, $D_C^k F$ and $D_C A$ are bounded on the good set and the denominator is separated from zero. Continuous truncations of both variables and of the reciprocal therefore give an approximable composition by the preceding argument. On the exceptional set the error is bounded by twice the supremum of the test function. This proves approximability of bounded continuous compositions of $F^{(k)}/(A')^k$.
+
+Thus all finite collections of Taylor coefficients of the pair of random entire functions $z\mapsto F(x+z/A'(x))$ have joint limiting laws. On $d|A'|\ge u$ the functions are bounded on each fixed disk by \eqref{disk} and \eqref{rat}. Their laws are tight in the compact-open topology by \eqref{badslope}. Taylor coefficients determine entire functions, so the joint weak limit is unique.
+
+For either polynomial the squared modulus on the imaginary axis is a polynomial in the squared height with nonnegative coefficients by the real root factorization. Its constant term is at most $M^2/4$. Its unique positive crossing of $4M^2$ occurs at height $|A'(x)|r_{\deg F}(x)$. On the good set both heights belong to a fixed compact subinterval of $(0,\infty)$ by \eqref{rat} and derivative bounds. In the compact closure of these pairs, every limit still crosses, and the nonnegative coefficients and strict gap at height zero imply uniqueness and continuity of the crossing. The closed-set inequality for weak convergence gives this compact set limiting mass at least $1-C/\log(1/u)$. Extend the ratio of crossing heights continuously and boundedly from this set, with range bounded independently of $u$ by \eqref{rat}. Letting $u\downarrow0$ shows that $d_{n+h}/d_n$ has the same limiting distribution on both sequences. The ratio stays in a compact positive interval. The denominator ratio is determined in the limit by the local recurrence. Equation \eqref{local} proves Lemma~\ref{locality}, since the interleaved extraction works on every subsequence.
+
+\section{The test at twice the degree}\label{doubleproof}
+We prove Lemma~\ref{test}. Fix a primary $q=q_n$, set $c_r=\gamma_{2q,q+r}$ for $-q\le r\le q$ and $X=\chi_{2q}$. By \eqref{identity},
+\begin{equation}\label{twice}
+\begin{aligned}
+ X(H)&=\sum_{r,t=-q}^q c_r c_t W_{-r-t,t-r},\qquad \tau(X(H))=c_0^2,\\
+ c_0&=\frac{b_{2q}}{b_q}\prod_{j=1}^{q-1}\frac{b_{q+j}}{b_j}.
+\end{aligned}
+\end{equation}
+We have $c\le|c_0|\le C$. Indeed for $|pj|_q\ge4$, with $\delta=q\alpha-p$, the logarithm of the absolute value of the $j$th ratio is
+$\pi\delta\cot(\pi j\beta)+O(|pj|_q^{-2})$. The linear terms cancel in pairs $j,q-j$. The bounded number of other ratios and their reciprocals are bounded by the separation for $1\le j\le2q$ and the shift bound $2/q$. Also $|b_{2q}/b_q|=2|\cos\pi q\alpha|$ tends to two.
+
+Splitting the product for $G_{2q}$ into two equal groups gives
+\[
+ g_c(v)=e(-qv)G_q(e(v+q\alpha/2))G_q(e(v-q\alpha/2)).
+\]
+The first factor is constant along the rational orbit, so $W(c)\le C$ by \eqref{orbit}. Equation \eqref{Xbound} with $d=0$ yields $\|X(H)\|\le C$. Multiplying the coefficients by $\psi(r/L)$ for a fixed compactly supported smooth function costs a bounded factor in $W$, since Fourier inversion writes this operation as an integral of translates.
+
+Choose a large fixed integer $j$ and put $m=q_{n-j}$, so $e^{-Bj}\le m/q\le2^{-(j-1)/2}$. Take $\psi$ real and even, one on $[-1/2,1/2]$ and zero off $[-1,1]$. Put $L=\epsilon m$ and $u_r=\psi(r/L)c_r$ except that $u_0=0$. Fourier inversion and removal of the constant term give
+\[
+ W(u)\le\|\widehat\psi\|_1 W(c)+|c_0|\le C .
+\]
+For $0<|r|\le L<m$ the best approximation property of the convergent denominator $m$ of $p/q$ gives $|pr|_q\ge q/(2m)$. Take dyadic $T\le q/(2m)<2T$, omitting initial levels so that $m\ge4$. The high frequency assertion of \eqref{Xbound} bounds the term with both indices nonzero by $C(m/q)^{\eta/2}$.
+
+It remains to estimate $A=\sup|g_u|$. Since $u_0=0$, some two values differ by at least $A$. Each block of $m$ consecutive points $v+k\beta$ is $2/m$-dense on the circle. By $\|g'_u\|_\infty\le2\pi L A$, fixing $\epsilon$ sufficiently small ensures two values in each block differing by at least $A/2$. There are $\lfloor q/m\rfloor$ disjoint blocks in a circuit. Taking one such pair in each block gives
+\[
+ \lfloor q/m\rfloor A^2/4\le V_2\big((g_u(v+k\beta))_{k\bmod q}\big)^2
+ \le W(u)^2,\qquad A\le C\sqrt{m/q}\,W(u).
+\]
+The two single sums are $c_0\sum_{r\ne0}u_r W_{-r,-r}$ and $c_0\sum_{t\ne0}u_t W_{-t,t}$. Each is a polynomial in one unitary, so their combined norm is at most $2|c_0|A$. We have proved
+\[
+ \left\|\sum_{r,t}\psi(r/L)\psi(t/L)c_rc_t W_{-r-t,t-r}-c_0^2\id\right\|
+ \le C(m/q)^{\eta/2}.
+\]
+Fix $j$ so that the last upper bound is less than half the uniform lower bound on $c_0^2$. Then fix $0<\eta_1\le\min(1,\epsilon e^{-Bj})$. If $\deg f\le\eta_1 q$, the Weyl support of $f(H)$ is in the $\ell^1$ ball of radius $\deg f$. Since $|-r-t|+|t-r|=2\max(|r|,|t|)$, the cutoff leaves $\tau(f(H)X(H))$ unchanged. For the error operator $Y$ in the last display and $f(H)\ge0$,
+\[
+ |\tau(f(H)Y)|=|\tau(f(H)^{1/2}Yf(H)^{1/2})|
+ \le\|Y\|\,\tau(f(H)).
+\]
+Consequently,
+\[
+ \int fX\,d\nu\ge\big(c_0^2-C(m/q)^{\eta/2}\big)\int f\,d\nu\ge c\int f\,d\nu .
+\]
+Finally the Jacobi recurrence gives $\chi_d(J_0)\delta_0=(\prod_{j=1}^d b_j)\delta_d$, while $f(J_0)\delta_0$ is supported on $0,\ldots,\deg f$. Thus
+\[
+ X(J_0)\delta_0=\left(\prod_{j=1}^{2q}b_j\right)\delta_{2q},\qquad
+ \int f X\dd\lambda=0\quad(\deg f<2q)
+\]
+by orthogonality. This proves Lemma~\ref{test}.
+
+\section{Reordering an infinite list of blocks}\label{reorder}
+
+Section~\ref{conseq} compares blocks inside every pair of prefixes of equal length. Matching only at the ends of rounds can change the empirical limit set. For example, concatenate $u^{2^k}v^{2^k}$ in one string and $v^{2^k}u^{2^k}$ in the other, for $k=0,1,\ldots$ and distinct digits $u,v$. At the end of each round the proportion of $v$ in both strings is $1/2$. Halfway through round $k$ the two proportions are
+\[
+ \frac{2^k-1}{3\cdot2^k-2}\longrightarrow\frac13,\qquad
+ \frac{2^{k+1}-1}{3\cdot2^k-2}\longrightarrow\frac23 .
+\]
+Within each run the proportion varies monotonically with steps tending to zero. Since only $O_w(\log N)$ windows of any fixed length $|w|$ cross a junction, the two limit sets consist of the laws $(1-t)\delta_{\overline u}+t\delta_{\overline v}$ for $t\in[1/3,1/2]$ and $t\in[1/2,2/3]$, respectively.
+
+The next example has a unique empirical limit on each side. Its dimension estimates follow directly from \cite{HLQZ,HLQZcover}.
+
+\begin{prop}\label{permutedblocks}
+There are integers $2<u<v$ and two irrational frequencies $\alpha,\beta$ with common initial digits $1,2$ whose remaining digits are two permutations of the same list of blocks
+\[
+ u^1,\ v^1,\ u^2,\ v^2,\ u^3,\ v^3,\ \ldots .
+\]
+In either string the first $N$ digits meet $O(\sqrt N)$ blocks, each of length $O(\sqrt N)$, and
+\[
+ \mathcal E_N^\alpha\longrightarrow\delta_{\overline u},\qquad
+ \mathcal E_N^\beta\longrightarrow\delta_{\overline v},\qquad
+ \dH\Sigma_\alpha>\dH\Sigma_\beta .
+\]
+\end{prop}
+
+\begin{proof}
+For $m\ge1$, let the two words in round $m$ after the common prefix be given by
+\[
+\begin{array}{c|cc}
+ &m\text{ not a square}&m=k^2\\ \hline
+ \alpha & u^m & u^m v^k\\
+ \beta  & v^m & v^m u^k
+\end{array}
+\]
+Each listed block occurs once in each arrangement. With $K=\lfloor\sqrt M\rfloor$, the first $M$ rounds contain $M+K$ blocks of combined length
+\[
+ N_M=M(M+1)/2+K(K+1)/2.
+\]
+Only $K(K+1)/2$ positions carry the less frequent digit. The next round has length $O(M)$, so the bounds on the number and length of blocks hold for every prefix. In the first string at most $O(h\sqrt N)$ words of fixed length $h$ starting in the prefix differ from $u^h$. The same holds for $v^h$ in the second string. This proves the two limits.
+
+\head{Choice of the smaller digit}
+The common prefix gives $q_2=3$. Set the prefix length and the bound on its digits equal to two in \cite[Theorem 1.3]{HLQZ} and \cite[Theorem 5.2]{HLQZcover}. Fix the covering parameters as in the proof of \cite[Proposition 5.4]{HLQZcover}. For any sufficiently large $u$ and every $v>u$, the arithmetic and geometric means of the digits of $\alpha$ both tend to $u$. Hence \cite[Theorem 1.3, (4)]{HLQZ} gives
+\[
+ \dH\Sigma_\alpha\ge d_0:=\frac{\log u}{C_0u}>0,
+\]
+where $C_0$ is independent of $u,v$.
+
+For $\beta=[0;a_1,a_2,\ldots]$, the parameter of the covering at step $n\ge1$ is
+\[
+ h_{n+2}=2\pi[0;a_{n+2},a_{n+3},\ldots],\qquad
+ \frac{2\pi}{a_{n+2}+1}\le h_{n+2}\le\frac{2\pi}{a_{n+2}} .
+\]
+By \cite[Theorem 5.2(2-2), Lemma 3.7(1),(3)]{HLQZcover}, there are constants $h_0,\rho,C>0$, $\kappa\in\N$ and thresholds $0<h(t)\le h_0$ for $0<t<1$ with the following properties. If all these parameters $h_{n+2}$ are at most $h_0$, the spectrum has a nested interval cover starting from three intervals. For every parent $I$ and its children $D$ at step $n$, the ratios $r_D=|D|/|I|$ satisfy
+\[
+ \frac{\rho}{8\kappa\exp(C/h_{n+2})}\le r_D\le\frac1{10},
+ \qquad
+ \sum_D r_D^t\le1\quad\text{if }h_{n+2}\le h(t).
+\]
+Here $h_0$ has been decreased to include the threshold in Lemma~3.7(1) of \cite{HLQZcover}. Fix $u$ large enough for the lower bound above and for $2\pi/u\le h(1/2)$.
+
+\head{Choice of the larger digit}
+Fix $0<s<\min\{d_0,1/2\}$ and take $v>u$ with $2\pi/v\le h(s/2)$. At a step with $a_{n+2}=v$,
+\[
+ \sum_D r_D^s\le 10^{-s/2}\sum_D r_D^{s/2}\le 10^{-s/2}.
+\]
+At a step with $a_{n+2}=u$ we have
+\[
+ r_D\ge c_u:=\frac{\rho}{8\kappa\exp(C(u+1)/(2\pi))},\qquad
+ \sum_D r_D^s\le c_u^{s-1/2}\sum_D r_D^{1/2}\le c_u^{s-1/2}.
+\]
+Let $b(n)=\#\{1\le j\le n:a_{j+2}=u\}=O(\sqrt n)$. For the intervals of the cover at step $n$ we obtain
+\[
+ \sum_{I\text{ at step }n}|I|^s
+ \le 10^{-s(n-b(n))/2}c_u^{(s-1/2)b(n)}
+       \sum_{I\text{ initial}}|I|^s
+ \longrightarrow0 .
+\]
+The mesh decreases by at least a factor of ten per step. Consequently $\dH\Sigma_\beta\le s<d_0\le\dH\Sigma_\alpha$.
+\end{proof}
+
+By Theorem~\ref{main}, the two periodic laws in Proposition~\ref{permutedblocks} satisfy $D(\delta_{\overline u})>D(\delta_{\overline v})$. They therefore give an instance of strict monotonicity in Corollary~\ref{mixcor}.
+
+\section*{Draft status}
+This manuscript was developed with substantial assistance from OpenAI Codex in the mathematical derivations and the writing. The proofs, including the uniform estimates in Appendices~\ref{op}--\ref{doubleproof} and the example in Appendix~\ref{reorder}, await independent verification.
+
+\clearpage
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{.46em}
+\bibitem{ALSZ} A. Avila, Y. Last, M. Shamis and Q. Zhou,
+\emph{On the abominable properties of the almost Mathieu operator with well approximated frequencies},
+\arxiv{2110.07974}.
+\bibitem{BJK} S. Becker, S. Jitomirskaya and I. Krasovsky,
+\emph{Critical almost Mathieu operator: hidden singularity, gap continuity, and the Hausdorff dimension of the spectrum},
+\arxiv{1909.04429v2}.
+\bibitem{DG} D. Damanik and A. Gorodetski,
+\emph{Almost sure frequency independence of the dimension of the spectrum of Sturmian Hamiltonians},
+\arxiv{1406.4810}.
+\bibitem{HLQZ} B. Helffer, Q. Liu, Y. Qu and Q. Zhou,
+\emph{Positive Hausdorff dimensional spectrum for the critical almost Mathieu operator},
+\arxiv{1804.01658}.
+\bibitem{HLQZcover} B. Helffer, Q. Liu, Y. Qu and Q. Zhou,
+\emph{Cantor spectrum for multidimensional quasi-periodic Schr\"odinger operators},
+Forum Math. Sigma \textbf{14} (2026), e90, 1--34.
+\href{https://doi.org/10.1017/fms.2026.10242}{doi:10.1017/fms.2026.10242}.
+\bibitem{Kingman} J. F. C. Kingman,
+\emph{The ergodic theory of subadditive stochastic processes},
+Proc. London Math. Soc. (3) \textbf{18} (1968), 499--510.
+\bibitem{LS} Y. Last and M. Shamis,
+\emph{Zero Hausdorff dimension spectrum for the almost Mathieu operator},
+\arxiv{1510.07651}.
+\bibitem{LY} J. Li and J. You,
+\emph{The diffusion exponent of the critical almost Mathieu operator},
+\arxiv{2612.27780v2}.
+\bibitem{LLQW} W. Y. Liu, Y. R. Lv, Y. H. Qu and P. Y. Wang,
+\emph{Bellissard's conjecture and the Dry Ten Martini problem for the critical almost Mathieu operator},
+\hexref{2612.06447v1}.
+\bibitem{LW} W. Y. Liu and P. Y. Wang,
+\emph{Exact dimension zero and the multifractal spectrum of the density of states of the critical almost Mathieu operator},
+\hexref{2612.06616v1}.
+\bibitem{Lv} Y. Lv,
+\emph{Gauss invariance of the Hausdorff dimension of the critical almost Mathieu spectrum},
+\href{https://github.com/Chacha-Mafu/critical-amo-bellissard-conjecture/blob/3d1c1c0971ce554538f53bda85cdd1feb1d70f4f/AMO_Bellissard_1219_ver1.pdf}{research draft, 19 December 2026}.
+\bibitem{Mattila} P. Mattila, \emph{Geometry of Sets and Measures in Euclidean Spaces. Fractals and Rectifiability}, Cambridge University Press, 1995.
+\bibitem{QW} Y. Qu and P. Wang,
+\emph{Almost sure lower bound for the Hausdorff dimension of the spectrum of critical AMO},
+\arxiv{2611.33930}.
+\bibitem{Wang} Y. Wang,
+\emph{A pressure formula for the critical almost Mathieu spectrum},
+\hexref{2612.06556v1}, Theorems 1.1 and 1.2.
+\bibitem{Zhan} X. Zhan,
+\emph{A proof of Bellissard's dimension conjecture},
+\hexref{2612.05867v1}.
+\end{thebibliography}
+\end{document}
